@@ -15,7 +15,17 @@ header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-betwe
 .logo svg{width:32px;height:32px}
 nav a{color:var(--ink);text-decoration:none;margin:0 12px;font-size:15px;font-weight:600}
 nav a:hover{color:var(--teal)}
-.hero{min-height:84vh;display:flex;align-items:center;padding:0 8%;color:#fff;background:radial-gradient(800px 460px at 85% 0,rgba(201,162,75,.25),transparent 60%),linear-gradient(130deg,#0b3d3a 40%,#14766f)}
+.hero{position:relative;overflow:hidden;min-height:84vh;display:flex;align-items:center;padding:0 8%;color:#fff;background:#0b3d3a}
+.hero .bg{position:absolute;inset:0;background:linear-gradient(130deg,rgba(11,61,58,.92) 38%,rgba(20,118,111,.55)),url('https://images.unsplash.com/photo-1587617425953-9075d28b8c46?w=1600&q=70&auto=format&fit=crop') center/cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hero .in{position:relative}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:40px}
+.gal figure{overflow:hidden;border-radius:16px;height:200px;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease;animation:fl 9s ease-in-out infinite alternate}
+.gal figure:nth-child(2) img{animation-delay:-3s}.gal figure:nth-child(3) img{animation-delay:-6s}
+.gal figure:hover img{transform:scale(1.1)}
+@keyframes fl{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.cap{text-align:center;color:var(--mut);font-size:12px;margin-top:12px}
 .hero .in{max-width:640px;animation:up .9s ease both}
 .hero .k{color:#e6cf8f;letter-spacing:2px;font-size:15px;margin-bottom:14px}
 .hero h1{font-size:50px;line-height:1.4;margin-bottom:16px}
@@ -58,7 +68,7 @@ footer a{color:#e6cf8f}
 <div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M6 10c5-2 10-1 14 3v19c-4-4-9-5-14-3V10zM34 10c-5-2-10-1-14 3v19c4-4 9-5 14-3V10z" stroke="#c9a24b" stroke-width="2.4" stroke-linejoin="round"/></svg>أكاديمية النور</div>
 <nav><a href="#courses">الدورات</a><a href="#how">كيف نبدأ</a><a href="#plans">المواعيد</a><a href="#join">التسجيل</a></nav>
 </header>
-<div class="hero"><div class="in">
+<div class="hero"><div class="bg"></div><div class="in">
 <div class="k">تعليم القرآن الكريم عن بُعد</div>
 <h1>تعلّم التلاوة والتجويد والحفظ خطوة بخطوة</h1>
 <p>حلقات مباشرة مع معلّمين، ومتابعة للطلاب، ومواعيد مرنة حسب الجداول المتاحة. ابدأ بحصة تقييم لتحديد مستواك.</p>
@@ -70,7 +80,7 @@ footer a{color:#e6cf8f}
 <div class="card rev"><span class="tag">تلاوة</span><h3>التجويد التطبيقي</h3><p>أحكام التجويد مع تطبيق عملي وتصحيح مباشر أثناء القراءة.</p></div>
 <div class="card rev"><span class="tag">حفظ</span><h3>حلقات الحفظ</h3><p>خطة حفظ شخصية مع تسميع ومراجعة أسبوعية.</p></div>
 <div class="card rev"><span class="tag">مراجعة</span><h3>المراجعة والتثبيت</h3><p>جدول مراجعة يثبّت ما حفظته ويمنع النسيان.</p></div>
-</div></section>
+</div><div class="gal rev"><figure><img loading="lazy" alt="مصحف مفتوح" src="https://images.unsplash.com/photo-1665306376180-3349308d5a38?w=700&q=70&auto=format&fit=crop"></figure><figure><img loading="lazy" alt="مصحف ومسبحة" src="https://images.unsplash.com/photo-1616422840391-fa670d4b2ae7?w=700&q=70&auto=format&fit=crop"></figure><figure><img loading="lazy" alt="قبة مسجد" src="https://images.unsplash.com/photo-1773414022109-246723038fb9?w=700&q=70&auto=format&fit=crop"></figure><figure><img loading="lazy" alt="مصحف على حامل" src="https://images.unsplash.com/photo-1596125160970-6f02eeba00d3?w=700&q=70&auto=format&fit=crop"></figure></div><p class="cap">الصور من Unsplash (مجانية للاستخدام)، وهي لأغراض العرض فقط.</p></section>
 <section id="how" style="background:#fff"><h2 class="rev">كيف نبدأ؟</h2><p class="sub rev">أربع خطوات بسيطة</p>
 <div class="steps">
 <div class="step rev"><b>1</b><p>تسجّل بياناتك الأساسية</p></div>
