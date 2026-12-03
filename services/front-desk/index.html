@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheko Front Desk | واجهة شيكو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--violet:#6d28d9;--teal:#0d9488;--deep:#1e1433;--ink:#221a30;--bg:#faf9fc}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(250,249,252,.9);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(109,40,217,.08)}
+.logo{font-size:23px;font-weight:900;color:var(--violet);text-decoration:none}
+.logo span{color:var(--teal)}
+.lang{border:2px solid var(--violet);background:transparent;color:var(--violet);padding:7px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.lang:hover{background:var(--violet);color:#fff}
+.hero{padding:90px 8%;background:linear-gradient(150deg,#1e1433 0%,#3b1d6e 55%,#0d9488 130%);color:#fff}
+.hero .in{max-width:760px;animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.kicker{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:6px 16px;border-radius:20px;font-size:14px;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.3;margin-bottom:16px}
+.hero p{font-size:18px;line-height:1.9;color:#d8cdf0;margin-bottom:26px}
+.cta{display:inline-block;background:linear-gradient(90deg,var(--violet),var(--teal));color:#fff;font-weight:800;font-size:17px;padding:15px 34px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(109,40,217,.45);transition:.25s}
+.cta:hover{transform:translateY(-3px)}
+section{padding:70px 7%}
+h2{font-size:32px;font-weight:900;text-align:center;margin-bottom:28px}
+.wrap{max-width:860px;margin:0 auto}
+.price{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.pc{background:#fff;border-radius:20px;padding:26px 30px;box-shadow:0 10px 34px rgba(109,40,217,.08);text-align:center;min-width:240px}
+.pc b{display:block;font-size:42px;color:var(--violet)}
+.pc small{display:block;color:#6f6480;margin-top:4px;line-height:1.7}
+ul.l{list-style:none;background:#fff;border-radius:20px;padding:12px 28px;box-shadow:0 10px 34px rgba(109,40,217,.06)}
+ul.l li{padding:13px 0;border-bottom:1px solid #eee8f6;line-height:1.8}
+ul.l li:last-child{border:0}
+ul.ok li::before{content:"✓ ";color:var(--teal);font-weight:900}
+ul.no li::before{content:"✕ ";color:#b4426b;font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:s}
+.step{background:#fff;border-radius:18px;padding:28px 20px 22px;box-shadow:0 8px 26px rgba(109,40,217,.07);text-align:center;position:relative;line-height:1.8}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-17px;left:calc(50% - 17px);width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.demo{display:block;background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);box-shadow:0 8px 26px rgba(109,40,217,.07);transition:.3s}
+.demo:hover{transform:translateY(-5px)}
+.demo b{display:block;font-size:18px;margin-bottom:8px}
+.tg{display:inline-block;background:#efe9fb;color:var(--violet);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700}
+.cap{text-align:center;color:#6f6480;margin-top:18px;font-size:14.5px;line-height:1.8}
+.fin{background:var(--deep);color:#e8defa;text-align:center}
+.fin h2{color:#fff}
+.fin p{max-width:640px;margin:0 auto 24px;line-height:1.9}
+footer{background:#150e25;color:#a99cc9;text-align:center;padding:26px;font-size:14px;line-height:1.9}
+footer a{color:#c9b8f0}
+.rev{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.2,.7,.3,1)}
+.rev.on{opacity:1;transform:none}
+[dir=rtl] .step::before{left:auto;right:calc(50% - 17px)}
+</style>
+</head>
+<body>
+<header><a class="logo" href="../../">SHE<span>KO</span></a><button class="lang" onclick="toggleLang()">العربية</button></header>
+<div class="hero"><div class="in">
+<div class="kicker" data-en="Package" data-ar="باقة">Package</div>
+<h1 data-en="Sheko Front Desk: a clear digital front for your business" data-ar="واجهة شيكو: واجهة رقمية واضحة لشركتك">Sheko Front Desk: a clear digital front for your business</h1>
+<p data-en="A simple bilingual website that shows your services in one organized place and makes it easy for visitors to find information and contact you. For small businesses and service providers who need a clear online presence without a big website project." data-ar="موقع تعريفي بسيط بلغتين يعرض خدماتك في مكان واحد منظم، ويسهّل على الزائر الوصول للمعلومات والتواصل معك. للشركات الصغيرة ومقدمي الخدمات اللي محتاجين حضور واضح على الإنترنت من غير مشروع موقع كبير.">A simple bilingual website that shows your services in one organized place and makes it easy for visitors to find information and contact you. For small businesses and service providers who need a clear online presence without a big website project.</p>
+<a class="cta" href="https://wa.me/966562643989"><span data-en="Message us on WhatsApp" data-ar="كلّمنا على واتساب">Message us on WhatsApp</span></a>
+</div></div>
+<section><div class="wrap"><h2 class="rev"><span data-en="Price and timing" data-ar="السعر والمدة">Price and timing</span></h2>
+<div class="price rev">
+<div class="pc"><b>$119</b><small data-en="Launch price for our first 3 to 5 projects" data-ar="سعر إطلاق لأول 3 إلى 5 مشاريع">Launch price for our first 3 to 5 projects</small></div>
+<div class="pc"><b>$149</b><small data-en="Standard price after that" data-ar="السعر الأساسي بعد كده">Standard price after that</small></div></div>
+<p class="cap rev"><span data-en="Delivery target: 5 working days, counted from when we receive your payment, content and photos and the project details are approved. Two rounds of edits, each round is one batch of notes covering texts, colors and layout within the agreed scope. It does not include adding new pages or services or redesigning from scratch. Prices are in US dollars and the package price is the full price; any paid third-party service you choose is separate." data-ar="مدة التسليم المستهدفة: 5 أيام عمل تُحسب بعد استلام الدفعة والمحتوى والصور واعتماد تفاصيل المشروع. جولتا تعديل، وكل جولة ملاحظات مجمّعة على النصوص والألوان والتنسيق ضمن نطاق العمل المتفق عليه، ولا تشمل إضافة صفحات أو خدمات جديدة أو تغيير التصميم بالكامل. الأسعار بالدولار، وسعر الباقة هو السعر الكامل، وأي خدمة خارجية مدفوعة تختارها تُحسب بشكل منفصل.">Delivery target: 5 working days, counted from when we receive your payment, content and photos and the project details are approved. Two rounds of edits, each round is one batch of notes covering texts, colors and layout within the agreed scope. It does not include adding new pages or services or redesigning from scratch. Prices are in US dollars and the package price is the full price; any paid third-party service you choose is separate.</span></p></div></section>
+<section style="background:#fff"><div class="wrap"><h2 class="rev"><span data-en="What is included" data-ar="ماذا تشمل الباقة">What is included</span></h2><ul class="l ok rev"><li data-en="Bilingual website, Arabic and English, works on mobile, tablet and desktop, with basic page titles and descriptions for search engines" data-ar="موقع بلغتين: عربي وإنجليزي، يعمل على الموبايل والتابلت والكمبيوتر، مع عناوين ووصف أساسي للصفحات لمحركات البحث">Bilingual website, Arabic and English, works on mobile, tablet and desktop, with basic page titles and descriptions for search engines</li><li data-en="Up to 5 main sections" data-ar="حتى 5 أقسام رئيسية">Up to 5 main sections</li><li data-en="Separate pages for up to 3 main services" data-ar="صفحات مستقلة لحد 3 خدمات رئيسية">Separate pages for up to 3 main services</li><li data-en="Direct WhatsApp button" data-ar="زر واتساب مباشر">Direct WhatsApp button</li><li data-en="Quote request form (we test sending it and receiving requests on the contact method we agree on; we cannot guarantee a message never lands in spam) with WhatsApp as a backup" data-ar="نموذج طلب عرض سعر (نختبر إرساله واستقبال الطلبات على وسيلة التواصل المتفق عليها، ولا نضمن ألا تدخل رسالة البريد المزعج) مع واتساب كبديل">Quote request form (we test sending it and receiving requests on the contact method we agree on; we cannot guarantee a message never lands in spam) with WhatsApp as a backup</li><li data-en="FAQ section" data-ar="قسم أسئلة شائعة">FAQ section</li><li data-en="Simple identity: colors, fonts and a text logo" data-ar="هوية مبسطة: ألوان وخطوط وشعار نصي">Simple identity: colors, fonts and a text logo</li><li data-en="Hosting on Cloudflare Pages with a free subdomain (no lifetime guarantee; it depends on the provider&#x27;s terms)" data-ar="استضافة على Cloudflare Pages بنطاق فرعي مجاني تابع لـ Cloudflare. استمرار الخدمة يخضع لتوافر المنصة وسياساتها وإعداداتها، بدون ضمان مدى الحياة">Hosting on Cloudflare Pages with a free Cloudflare subdomain. Service continuity depends on the platform's availability, policies and settings, with no lifetime guarantee</li><li data-en="Final site files handed over to you, and we help you move or connect your own domain; whether it works depends on your account and the services you use" data-ar="نسلّمك ملفات الموقع النهائية، ونساعدك في نقله أو ربط دومينك، ويعتمد ذلك على إعدادات حسابك والخدمات المستخدمة">Final site files handed over to you, and we help you move or connect your own domain; whether it works depends on your account and the services you use</li></ul></div></section>
+<section><div class="wrap"><h2 class="rev"><span data-en="What is not included" data-ar="ما لا تشمله الباقة">What is not included</span></h2><ul class="l no rev"><li data-en="Buying or renewing your own domain, and maintenance or edits after handover (any later work is agreed separately)" data-ar="شراء أو تجديد الدومين الخاص، والصيانة أو التعديلات بعد التسليم (أي عمل لاحق باتفاق منفصل)">Buying or renewing your own domain, and maintenance or edits after handover (any later work is agreed separately)</li><li data-en="Writing marketing copy or professional translation. You provide the text in both languages, or translation is quoted separately. You are responsible for reviewing and approving the texts in both languages before publishing" data-ar="كتابة المحتوى التسويقي أو الترجمة الاحترافية. توفّر النصوص باللغتين، أو الترجمة بسعر منفصل، وأنت مسؤول عن مراجعة واعتماد النصوص باللغتين قبل النشر">Writing marketing copy or professional translation. You provide the text in both languages, or translation is quoted separately. You are responsible for reviewing and approving the texts in both languages before publishing</li><li data-en="Photography or paid stock photos" data-ar="التصوير أو الصور المدفوعة">Photography or paid stock photos</li><li data-en="A full professional logo or brand guidelines (the logo here is text-based)" data-ar="شعار احترافي كامل أو دليل هوية (الشعار هنا نصي)">A full professional logo or brand guidelines (the logo here is text-based)</li><li data-en="Online stores, payments, booking or CRM systems" data-ar="المتاجر الإلكترونية والدفع والحجز وأنظمة العملاء">Online stores, payments, booking or CRM systems</li><li data-en="Custom back-end programming" data-ar="البرمجة الخلفية والأنظمة المخصصة">Custom back-end programming</li><li data-en="Fees of paid third-party services, if you choose any" data-ar="رسوم أي خدمات خارجية مدفوعة تختارها">Fees of paid third-party services, if you choose any</li></ul></div></section>
+<section style="background:#fff"><div class="wrap" style="max-width:1100px"><h2 class="rev"><span data-en="How to order" data-ar="كيف تطلب">How to order</span></h2><div class="steps"><div class="step rev"><p data-en="We agree on your business and the services to show" data-ar="نتفق على نشاطك والخدمات المراد عرضها">We agree on your business and the services to show</p></div><div class="step rev"><p data-en="You send texts, photos, logo and details" data-ar="ترسل النصوص والصور والشعار والبيانات">You send texts, photos, logo and details</p></div><div class="step rev"><p data-en="We start once the materials and the payment are complete" data-ar="نبدأ بعد اكتمال المواد والدفعة">We start once the materials and the payment are complete</p></div><div class="step rev"><p data-en="You review it: two rounds of edits, each round is one batch of notes" data-ar="تراجع الموقع: جولتا تعديل، وكل جولة ملاحظات مجمّعة">You review it: two rounds of edits, each round is one batch of notes</p></div><div class="step rev"><p data-en="We hand over the site and the final link after your approval" data-ar="نسلّمك الموقع والرابط النهائي بعد اعتمادك">We hand over the site and the final link after your approval</p></div></div></div></section>
+<section><div class="wrap" style="max-width:1100px"><h2 class="rev"><span data-en="Our demo work" data-ar="نماذجنا التجريبية">Our demo work</span></h2><div class="demos"><a class="demo rev" href="../../demos/sweets/"><b data-en="Al-Baraka Sweets" data-ar="حلواني البركة">Al-Baraka Sweets</b><span class="tg" data-en="Demo concept" data-ar="تصميم تجريبي">Demo concept</span></a><a class="demo rev" href="../../demos/pest/"><b data-en="Pest Shield" data-ar="بست شيلد">Pest Shield</b><span class="tg" data-en="Demo concept" data-ar="تصميم تجريبي">Demo concept</span></a><a class="demo rev" href="../../demos/cleaning/"><b data-en="Lamaa Cleaning" data-ar="لمّاع للتنظيف">Lamaa Cleaning</b><span class="tg" data-en="Demo concept" data-ar="تصميم تجريبي">Demo concept</span></a><a class="demo rev" href="../../demos/realestate/"><b data-en="Dar Estates" data-ar="دار العقارية">Dar Estates</b><span class="tg" data-en="Demo concept" data-ar="تصميم تجريبي">Demo concept</span></a><a class="demo rev" href="../../demos/hvac/"><b data-en="Frost Air" data-ar="فروست إير">Frost Air</b><span class="tg" data-en="Demo concept" data-ar="تصميم تجريبي">Demo concept</span></a><a class="demo rev" href="../../demos/quran/"><b data-en="Quran Academy" data-ar="أكاديمية القرآن">Quran Academy</b><span class="tg" data-en="Demo concept" data-ar="تصميم تجريبي">Demo concept</span></a></div>
+<p class="cap rev"><span data-en="These are demo design concepts made by Sheko to show our style and what we can do. They are not published projects for real clients, and the names, numbers and content in them are samples." data-ar="دي نماذج تصميمية تجريبية من تنفيذ شيكو لعرض أسلوبنا وإمكانياتنا، وليست مشاريع منشورة لعملاء حقيقيين، والأسماء والأرقام والمحتوى فيها عيّنات.">These are demo design concepts made by Sheko to show our style and what we can do. They are not published projects for real clients, and the names, numbers and content in them are samples.</span></p></div></section>
+<section class="fin"><h2 class="rev"><span data-en="Ready to start?" data-ar="جاهز تبدأ؟">Ready to start?</span></h2>
+<p data-en="Tell us about your business and what you want to show. We will tell you honestly whether this package fits what you need." data-ar="احكيلنا عن نشاطك وإيه اللي عايز تعرضه، وهنقولك بصراحة لو الباقة دي مناسبة لاحتياجك.">Tell us about your business and what you want to show. We will tell you honestly whether this package fits what you need.</p>
+<a class="cta" href="https://wa.me/966562643989"><span data-en="Message us on WhatsApp" data-ar="كلّمنا على واتساب">Message us on WhatsApp</span></a></section>
+<footer>Sheko | شيكو · <a href="https://wa.me/966562643989">+966 56 264 3989</a> · <a href="https://sheko.pages.dev/">sheko.pages.dev</a></footer>
+<script>
+let ar=false;
+function toggleLang(){ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';document.querySelector('.lang').textContent=ar?'English':'العربية';document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=ar?e.dataset.ar:e.dataset.en})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
