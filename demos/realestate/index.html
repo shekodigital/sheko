@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار | Dar Estates — عقارات للبيع والإيجار</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--navy:#16233a;--navy2:#1f3050;--gold:#c9a24b;--gold2:#e3c478;--bg:#f7f5f1;--ink:#1c2733}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden}
+.demo-banner{background:var(--gold);color:#241a05;text-align:center;font-weight:800;font-size:14.5px;padding:9px 14px;letter-spacing:.2px}
+.bar{background:var(--navy);color:#d8c89a;text-align:center;font-size:13.5px;padding:8px 12px;font-weight:600}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(247,245,241,.9);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(22,35,58,.08)}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:var(--navy)}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15.5px}
+nav a:hover{color:var(--gold)}
+.lang{border:2px solid var(--navy);background:transparent;color:var(--navy);padding:7px 16px;border-radius:20px;font-weight:800;cursor:pointer;font-size:14px}
+.lang:hover{background:var(--navy);color:#fff}
+.hero{min-height:88vh;display:flex;align-items:center;background:linear-gradient(150deg,#16233a 0%,#1f3050 55%,#2c4266 100%);color:#fff;padding:0 8%}
+.hero .inner{max-width:660px;animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.kicker{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(227,196,120,.45);color:var(--gold2);padding:7px 16px;border-radius:20px;font-size:14px;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(34px,4.6vw,58px);font-weight:900;line-height:1.25;margin-bottom:18px}
+.hero p{font-size:18px;line-height:1.9;color:#c9d4e4;margin-bottom:30px}
+.cta{display:inline-block;background:var(--gold);color:#241a05;font-weight:800;font-size:17px;padding:15px 34px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(201,162,75,.35);transition:.25s}
+.cta:hover{transform:translateY(-3px)}
+.ghost{display:inline-block;border:2px solid rgba(255,255,255,.5);color:#fff;font-weight:700;font-size:16px;padding:13px 28px;border-radius:14px;text-decoration:none;margin-inline-start:12px;transition:.25s}
+.ghost:hover{background:rgba(255,255,255,.1)}
+.rating{margin-top:26px;font-size:15px;color:var(--gold2)}
+.marquee{background:var(--navy);color:var(--gold2);overflow:hidden;white-space:nowrap;padding:13px 0;font-size:17px;font-weight:700}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+[dir="ltr"] .marquee div{animation-name:mqr}
+@keyframes mqr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:88px 7%}
+.rev{opacity:0;transform:translateY(34px);transition:all .8s cubic-bezier(.2,.7,.3,1)}
+.rev.on{opacity:1;transform:none}
+h2{font-size:34px;font-weight:900;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#6b7686;margin-bottom:48px;font-size:16.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;text-align:center}
+.stat b{display:block;font-size:40px;font-weight:900;color:var(--gold)}
+.stat span{color:#6b7686;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.card{background:#fff;border-radius:22px;padding:32px 28px;box-shadow:0 10px 34px rgba(22,35,58,.07);transition:.3s;border-bottom:4px solid transparent}
+.card:hover{transform:translateY(-8px);border-bottom-color:var(--gold)}
+.card .ic{width:58px;height:58px;border-radius:16px;background:#f3ead4;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.card p{color:#6b7686;line-height:1.85;font-size:15px}
+.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+.listing{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 36px rgba(22,35,58,.08);transition:.3s}
+.listing:hover{transform:translateY(-6px)}
+.listing .ph{height:190px;display:flex;align-items:center;justify-content:center;position:relative}
+.listing .ph svg{width:64px;height:64px;opacity:.85}
+.listing .tag{position:absolute;top:14px;inset-inline-start:14px;background:var(--gold);color:#241a05;font-size:12.5px;font-weight:800;padding:5px 13px;border-radius:12px}
+.listing .tag.rent{background:var(--navy);color:#fff}
+.listing .bd{padding:22px 24px}
+.listing h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.listing .loc{color:#8a93a3;font-size:14px;margin-bottom:12px;font-weight:600}
+.listing .specs{display:flex;gap:16px;font-size:13.5px;color:#6b7686;font-weight:700;margin-bottom:14px}
+.listing .price{font-size:24px;font-weight:900;color:var(--navy)}
+.listing .price small{font-size:14px;color:#8a93a3;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:st}
+.step{background:#fff;border-radius:22px;padding:30px 26px;box-shadow:0 10px 30px rgba(22,35,58,.06);position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:-16px;inset-inline-start:22px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#241a05;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.step h3{margin:8px 0 10px;font-size:18px;font-weight:800}
+.step p{color:#6b7686;line-height:1.85;font-size:14.5px}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.t{background:#fff;border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(22,35,58,.07)}
+.t .stars{color:var(--gold);font-size:17px;margin-bottom:12px}
+.t p{line-height:1.9;color:#3d4a5c;font-size:15.5px;margin-bottom:14px}
+.t b{font-size:15px}
+.t small{display:block;color:#8a93a3;font-size:13px}
+details{background:#fff;border-radius:16px;margin-bottom:14px;box-shadow:0 6px 22px rgba(22,35,58,.07);overflow:hidden}
+summary{padding:20px 24px;font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"+";font-size:22px;color:var(--gold);font-weight:900}
+details[open] summary::after{content:"−"}
+details p{padding:0 24px 20px;color:#6b7686;line-height:1.9;font-size:15px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;background:linear-gradient(140deg,var(--navy),var(--navy2));border-radius:30px;padding:54px 6%;color:#fff}
+.contact h2{text-align:start;color:#fff;margin-bottom:10px}
+.contact .sub{text-align:start;color:#b9c6da;margin-bottom:22px}
+.cinfo div{margin-bottom:14px;font-size:16px;font-weight:600}
+form{display:flex;flex-direction:column;gap:14px}
+input,select,textarea{padding:14px 16px;border-radius:12px;border:0;font-size:15px;font-family:inherit;background:#fff}
+textarea{resize:vertical;min-height:96px}
+form button{background:var(--gold);color:#241a05;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:16.5px;cursor:pointer}
+footer{background:var(--navy);color:#b9c6da;padding:34px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:14.5px}
+.wa{position:fixed;bottom:24px;inset-inline-start:24px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.28);z-index:60}
+.wa svg{width:32px;height:32px;fill:#fff}
+@media(max-width:820px){nav a:not(.lang){display:none}.contact{grid-template-columns:1fr;padding:40px 7%}.hero .inner{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="demo-banner" data-ar="تصميم تجريبي لعرض جودة العمل — ليس شركة حقيقية ولا بيانات حقيقية" data-en="Demo concept to showcase work quality — not a real business, no real data">تصميم تجريبي لعرض جودة العمل — ليس شركة حقيقية ولا بيانات حقيقية</div>
+<div class="bar" data-ar="استشارة عقارية أولى مجانية — احجز موعدك اليوم" data-en="First property consultation is free — book your slot today">استشارة عقارية أولى مجانية — احجز موعدك اليوم</div>
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6" stroke="#c9a24b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 11h.01M14.5 11h.01" stroke="#c9a24b" stroke-width="2.4" stroke-linecap="round"/></svg><div data-ar="دار <span>العقارية</span>" data-en="Dar <span>Estates</span>">دار <span>العقارية</span></div></div>
+  <nav>
+    <a href="#listings" data-ar="العقارات" data-en="Listings">العقارات</a>
+    <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+    <a href="#how" data-ar="كيف نعمل" data-en="How we work">كيف نعمل</a>
+    <a href="#faq" data-ar="الأسئلة" data-en="FAQ">الأسئلة</a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+  </nav>
+  <button class="lang" onclick="toggleLang()">English</button>
+</header>
+
+<div class="hero">
+  <div class="inner">
+    <div class="kicker" data-ar="بيع • شراء • إيجار • إدارة أملاك" data-en="Sell • Buy • Rent • Property management">بيع • شراء • إيجار • إدارة أملاك</div>
+    <h1 data-ar="بيتك القادم يبدأ بخطوة واحدة صح" data-en="Your next home starts with one right step">بيتك القادم يبدأ بخطوة واحدة صح</h1>
+    <p data-ar="نرافقك من البحث حتى استلام المفتاح: عقارات موثقة، تفاوض شفاف، وأوراق واضحة — بلا عمولات مخفية وبلا مفاجآت." data-en="We walk with you from search to key handover: verified properties, transparent negotiation and clear paperwork — no hidden commissions, no surprises.">نرافقك من البحث حتى استلام المفتاح: عقارات موثقة، تفاوض شفاف، وأوراق واضحة — بلا عمولات مخفية وبلا مفاجآت.</p>
+    <a class="cta" href="#listings" data-ar="تصفح العقارات" data-en="Browse listings">تصفح العقارات</a>
+    <a class="ghost" href="#contact" data-ar="اطلب استشارة مجانية" data-en="Request a free consultation">اطلب استشارة مجانية</a>
+    <div class="rating" data-ar="★★★★★ تقييم تجريبي لغرض عرض التصميم" data-en="★★★★★ Sample rating for design illustration">★★★★★ تقييم تجريبي لغرض عرض التصميم</div>
+  </div>
+</div>
+
+<div class="marquee"><div>
+<span data-ar="شقق للبيع ✦ فلل ✦ إيجارات سكنية ✦ محلات تجارية ✦ تقييم عقاري ✦ إدارة أملاك ✦ استشارات استثمارية ✦ " data-en="Apartments for sale ✦ Villas ✦ Residential rentals ✦ Commercial units ✦ Valuation ✦ Property management ✦ Investment consulting ✦ ">شقق للبيع ✦ فلل ✦ إيجارات سكنية ✦ محلات تجارية ✦ تقييم عقاري ✦ إدارة أملاك ✦ استشارات استثمارية ✦ </span>
+<span data-ar="شقق للبيع ✦ فلل ✦ إيجارات سكنية ✦ محلات تجارية ✦ تقييم عقاري ✦ إدارة أملاك ✦ استشارات استثمارية ✦ " data-en="Apartments for sale ✦ Villas ✦ Residential rentals ✦ Commercial units ✦ Valuation ✦ Property management ✦ Investment consulting ✦ ">شقق للبيع ✦ فلل ✦ إيجارات سكنية ✦ محلات تجارية ✦ تقييم عقاري ✦ إدارة أملاك ✦ استشارات استثمارية ✦ </span>
+</div></div>
+
+<section class="rev">
+  <div class="stats">
+    <div class="stat"><b>+850</b><span data-ar="عقار تم تسويقه" data-en="Properties marketed">عقار تم تسويقه</span></div>
+    <div class="stat"><b>92%</b><span data-ar="صفقات أغلقت خلال 90 يوما" data-en="Deals closed within 90 days">صفقات أغلقت خلال 90 يوما</span></div>
+    <div class="stat"><b>15</b><span data-ar="حيا نغطيه حاليا" data-en="Districts we cover">حيا نغطيه حاليا</span></div>
+    <div class="stat"><b>24</b><span data-ar="ساعة للرد على استفسارك" data-en="Hours to answer your inquiry">ساعة للرد على استفسارك</span></div>
+  </div>
+  <p class="sub" style="margin-top:18px" data-ar="أرقام تجريبية لغرض عرض التصميم فقط" data-en="Sample figures for design illustration only">أرقام تجريبية لغرض عرض التصميم فقط</p>
+</section>
+
+<section id="listings" class="rev">
+  <h2 data-ar="عقارات مختارة" data-en="Featured listings">عقارات مختارة</h2>
+  <p class="sub" data-ar="نماذج عقارات توضيحية — ليست عروضا حقيقية" data-en="Sample placeholder listings — not real offers">نماذج عقارات توضيحية — ليست عروضا حقيقية</p>
+  <div class="listings">
+    <div class="listing"><div class="ph" style="background:linear-gradient(135deg,#1f3050,#3a557f)"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M6 21V5a1 1 0 011-1h10a1 1 0 011 1v16M9 8h.01M9 12h.01M9 16h.01M15 8h.01M15 12h.01M15 16h.01" stroke="#e3c478" stroke-width="1.6" stroke-linecap="round"/></svg><span class="tag" data-ar="بيع" data-en="Sale">بيع</span></div><div class="bd"><h3 data-ar="شقة عصرية بإطلالة" data-en="Modern apartment with a view">شقة عصرية بإطلالة</h3><div class="loc" data-ar="حي الياسمين — نموذج توضيحي" data-en="Al-Yasmin district — placeholder">حي الياسمين — نموذج توضيحي</div><div class="specs"><span data-ar="3 غرف" data-en="3 beds">3 غرف</span><span data-ar="2 حمام" data-en="2 baths">2 حمام</span><span data-ar="145 م²" data-en="145 m²">145 م²</span></div><div class="price">$185,000</div></div></div>
+    <div class="listing"><div class="ph" style="background:linear-gradient(135deg,#2c4266,#4a6a9c)"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10l8-6 8 6v10M4 20h16M10 20v-5h4v5" stroke="#e3c478" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag" data-ar="بيع" data-en="Sale">بيع</span></div><div class="bd"><h3 data-ar="فيلا عائلية بحديقة" data-en="Family villa with a garden">فيلا عائلية بحديقة</h3><div class="loc" data-ar="حي النرجس — نموذج توضيحي" data-en="Al-Narjis district — placeholder">حي النرجس — نموذج توضيحي</div><div class="specs"><span data-ar="5 غرف" data-en="5 beds">5 غرف</span><span data-ar="4 حمام" data-en="4 baths">4 حمام</span><span data-ar="420 م²" data-en="420 m²">420 م²</span></div><div class="price">$640,000</div></div></div>
+    <div class="listing"><div class="ph" style="background:linear-gradient(135deg,#16233a,#2c4266)"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="13" rx="1" stroke="#e3c478" stroke-width="1.6"/><path d="M8 11h3M13 11h3M8 15h3M13 15h3" stroke="#e3c478" stroke-width="1.6" stroke-linecap="round"/></svg><span class="tag rent" data-ar="إيجار" data-en="Rent">إيجار</span></div><div class="bd"><h3 data-ar="مكتب جاهز للعمل" data-en="Ready-to-work office">مكتب جاهز للعمل</h3><div class="loc" data-ar="وسط المدينة — نموذج توضيحي" data-en="Downtown — placeholder">وسط المدينة — نموذج توضيحي</div><div class="specs"><span data-ar="مساحة مفتوحة" data-en="Open space">مساحة مفتوحة</span><span data-ar="110 م²" data-en="110 m²">110 م²</span></div><div class="price">$1,450 <small data-ar="/ شهريا" data-en="/ monthly">/ شهريا</small></div></div></div>
+    <div class="listing"><div class="ph" style="background:linear-gradient(135deg,#3a557f,#6a8ab5)"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M7 21V9l5-4 5 4v12M10 21v-4h4v4" stroke="#e3c478" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag rent" data-ar="إيجار" data-en="Rent">إيجار</span></div><div class="bd"><h3 data-ar="شقة مفروشة للإيجار" data-en="Furnished apartment for rent">شقة مفروشة للإيجار</h3><div class="loc" data-ar="حي الروضة — نموذج توضيحي" data-en="Al-Rawda district — placeholder">حي الروضة — نموذج توضيحي</div><div class="specs"><span data-ar="2 غرف" data-en="2 beds">2 غرف</span><span data-ar="1 حمام" data-en="1 bath">1 حمام</span><span data-ar="90 م²" data-en="90 m²">90 م²</span></div><div class="price">$780 <small data-ar="/ شهريا" data-en="/ monthly">/ شهريا</small></div></div></div>
+    <div class="listing"><div class="ph" style="background:linear-gradient(135deg,#1f3050,#4a6a9c)"><svg viewBox="0 0 24 24" fill="none"><path d="M4 21V8l6-4 6 4v13M4 21h16M14 21V10l6-3v14M7 12h.01M7 16h.01" stroke="#e3c478" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag" data-ar="بيع" data-en="Sale">بيع</span></div><div class="bd"><h3 data-ar="محل تجاري على شارع رئيسي" data-en="Commercial unit on a main street">محل تجاري على شارع رئيسي</h3><div class="loc" data-ar="الشارع العام — نموذج توضيحي" data-en="Main street — placeholder">الشارع العام — نموذج توضيحي</div><div class="specs"><span data-ar="واجهة 8 م" data-en="8 m frontage">واجهة 8 م</span><span data-ar="65 م²" data-en="65 m²">65 م²</span></div><div class="price">$220,000</div></div></div>
+    <div class="listing"><div class="ph" style="background:linear-gradient(135deg,#2c4266,#3a557f)"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V11l7-6 7 6v10M9 21v-5h6v5" stroke="#e3c478" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag" data-ar="بيع" data-en="Sale">بيع</span></div><div class="bd"><h3 data-ar="دوبلكس حديث التشطيب" data-en="Newly finished duplex">دوبلكس حديث التشطيب</h3><div class="loc" data-ar="حي الشروق — نموذج توضيحي" data-en="Al-Shorouk district — placeholder">حي الشروق — نموذج توضيحي</div><div class="specs"><span data-ar="4 غرف" data-en="4 beds">4 غرف</span><span data-ar="3 حمام" data-en="3 baths">3 حمام</span><span data-ar="260 م²" data-en="260 m²">260 م²</span></div><div class="price">$395,000</div></div></div>
+  </div>
+</section>
+
+<section id="services" class="rev">
+  <h2 data-ar="خدماتنا" data-en="Our services">خدماتنا</h2>
+  <p class="sub" data-ar="كل ما تحتاجه في رحلتك العقارية تحت سقف واحد" data-en="Everything your property journey needs under one roof">كل ما تحتاجه في رحلتك العقارية تحت سقف واحد</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#16233a" stroke-width="1.8"/><path d="M16 16l5 5" stroke="#16233a" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3 data-ar="البحث والشراء" data-en="Search &amp; buying">البحث والشراء</h3><p data-ar="قائمة مختصرة حسب ميزانيتك واحتياجك، معاينات منظمة، وفحص أوراق العقار قبل أي التزام." data-en="A shortlist matched to your budget and needs, organized viewings, and document checks before any commitment.">قائمة مختصرة حسب ميزانيتك واحتياجك، معاينات منظمة، وفحص أوراق العقار قبل أي التزام.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M8 7h6a2 2 0 010 4H10a2 2 0 000 4h7" stroke="#16233a" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3 data-ar="البيع والتسويق" data-en="Selling &amp; marketing">البيع والتسويق</h3><p data-ar="تسعير مدروس، تصوير احترافي للعقار، وخطة تسويق تصل للمشتري الجاد بسرعة." data-en="Well-studied pricing, professional property photography, and a marketing plan that reaches serious buyers fast.">تسعير مدروس، تصوير احترافي للعقار، وخطة تسويق تصل للمشتري الجاد بسرعة.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M7 11V7a5 5 0 0110 0v4M5 11h14v10H5z" stroke="#16233a" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15v3" stroke="#16233a" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3 data-ar="الإيجارات" data-en="Rentals">الإيجارات</h3><p data-ar="للمستأجر والمالك: عقود واضحة، فحص الطرفين، وتسليم موثق بالصور يحمي الجميع." data-en="For tenant and landlord: clear contracts, both parties screened, and photo-documented handover that protects everyone.">للمستأجر والمالك: عقود واضحة، فحص الطرفين، وتسليم موثق بالصور يحمي الجميع.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20h18M6 20V10l6-5 6 5v10M9 20v-4h6v4" stroke="#16233a" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3 data-ar="إدارة الأملاك" data-en="Property management">إدارة الأملاك</h3><p data-ar="تحصيل الإيجارات، الصيانة، ومتابعة المستأجرين — وتقرير شهري واضح لمالك العقار." data-en="Rent collection, maintenance and tenant follow-up — with a clear monthly report to the owner.">تحصيل الإيجارات، الصيانة، ومتابعة المستأجرين — وتقرير شهري واضح لمالك العقار.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19l5-6 4 3 7-9M20 7v4h-4" stroke="#16233a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 data-ar="تقييم عقاري" data-en="Valuation">تقييم عقاري</h3><p data-ar="تقدير سعر السوق العادل بمنهجية واضحة: مقارنات حديثة، حالة العقار، وموقعه." data-en="A fair market-price estimate with a clear method: recent comparables, property condition and location.">تقدير سعر السوق العادل بمنهجية واضحة: مقارنات حديثة، حالة العقار، وموقعه.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z" stroke="#16233a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#16233a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 data-ar="استشارات استثمارية" data-en="Investment consulting">استشارات استثمارية</h3><p data-ar="تحليل عائد الإيجار، مقارنة الفرص، وقراءة واضحة للمخاطر قبل قرارك." data-en="Rental-yield analysis, opportunity comparison, and a clear read of risks before you decide.">تحليل عائد الإيجار، مقارنة الفرص، وقراءة واضحة للمخاطر قبل قرارك.</p></div>
+  </div>
+</section>
+
+<section id="how" class="rev">
+  <h2 data-ar="كيف نعمل" data-en="How we work">كيف نعمل</h2>
+  <p class="sub" data-ar="أربع خطوات من أول مكالمة حتى استلام المفتاح" data-en="Four steps from the first call to key handover">أربع خطوات من أول مكالمة حتى استلام المفتاح</p>
+  <div class="steps">
+    <div class="step"><h3 data-ar="نسمع احتياجك" data-en="We hear your need">نسمع احتياجك</h3><p data-ar="جلسة قصيرة نفهم فيها ميزانيتك، المنطقة المفضلة، والغرض: سكن أم استثمار." data-en="A short session to understand your budget, preferred area and purpose: living or investment.">جلسة قصيرة نفهم فيها ميزانيتك، المنطقة المفضلة، والغرض: سكن أم استثمار.</p></div>
+    <div class="step"><h3 data-ar="قائمة مختصرة ومعاينات" data-en="Shortlist &amp; viewings">قائمة مختصرة ومعاينات</h3><p data-ar="خيارات موثقة فقط، بمواعيد معاينة منظمة تلائم وقتك، وملاحظات صادقة عن كل عقار." data-en="Verified options only, with viewings scheduled around your time, and honest notes on each property.">خيارات موثقة فقط، بمواعيد معاينة منظمة تلائم وقتك، وملاحظات صادقة عن كل عقار.</p></div>
+    <div class="step"><h3 data-ar="تفاوض وأوراق" data-en="Negotiation &amp; paperwork">تفاوض وأوراق</h3><p data-ar="نتفاوض باسمك بشفافية، ونراجع العقد بندا بندا قبل التوقيع." data-en="We negotiate on your behalf transparently and review the contract clause by clause before signing.">نتفاوض باسمك بشفافية، ونراجع العقد بندا بندا قبل التوقيع.</p></div>
+    <div class="step"><h3 data-ar="استلام ومتابعة" data-en="Handover &amp; follow-up">استلام ومتابعة</h3><p data-ar="تسليم موثق، ونبقى معك بعد الصفقة لأي استشارة أو خدمة لاحقة." data-en="Documented handover, and we stay with you after the deal for any later advice or service.">تسليم موثق، ونبقى معك بعد الصفقة لأي استشارة أو خدمة لاحقة.</p></div>
+  </div>
+</section>
+
+<section class="rev">
+  <h2 data-ar="ماذا يقول عملاؤنا" data-en="What our customers say">ماذا يقول عملاؤنا</h2>
+  <p class="sub" data-ar="نماذج تقييمات توضيحية — ليست آراء عملاء حقيقيين" data-en="Sample placeholder testimonials — not real customer reviews">نماذج تقييمات توضيحية — ليست آراء عملاء حقيقيين</p>
+  <div class="testi">
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«اشتريت أول شقة لي معهم، وكل خطوة كانت واضحة من أول يوم. لا وعود مبالغ فيها، فقط معلومات صحيحة.»" data-en="“I bought my first apartment with them, and every step was clear from day one. No inflated promises, just correct information.”">«اشتريت أول شقة لي معهم، وكل خطوة كانت واضحة من أول يوم. لا وعود مبالغ فيها، فقط معلومات صحيحة.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</small></div>
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«يديرون لي ثلاث وحدات مؤجرة منذ سنتين، والتقرير الشهري يصلني في موعده دون أي متابعة مني.»" data-en="“They have managed three of my rental units for two years, and the monthly report arrives on time with no chasing from me.”">«يديرون لي ثلاث وحدات مؤجرة منذ سنتين، والتقرير الشهري يصلني في موعده دون أي متابعة مني.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</small></div>
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«بعت شقتي خلال ستة أسابيع بسعر أفضل مما توقعت. التصوير والتسويق فرقا فعلا.»" data-en="“I sold my apartment in six weeks at a better price than I expected. The photography and marketing really made a difference.”">«بعت شقتي خلال ستة أسابيع بسعر أفضل مما توقعت. التصوير والتسويق فرقا فعلا.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</small></div>
+  </div>
+</section>
+
+<section id="faq" class="rev">
+  <h2 data-ar="أسئلة شائعة" data-en="Common questions">أسئلة شائعة</h2>
+  <p class="sub" data-ar="كل ما تريد معرفته قبل أن تبدأ" data-en="Everything you want to know before you start">كل ما تريد معرفته قبل أن تبدأ</p>
+  <details><summary data-ar="كم تبلغ عمولتكم؟" data-en="What is your commission?">كم تبلغ عمولتكم؟</summary><p data-ar="نسبة ثابتة معلنة قبل أي تعاقد، وتُكتب في الاتفاق. لا رسوم مخفية ولا إضافات لاحقة." data-en="A fixed announced percentage agreed before any contract, written into the agreement. No hidden fees, no later add-ons.">نسبة ثابتة معلنة قبل أي تعاقد، وتُكتب في الاتفاق. لا رسوم مخفية ولا إضافات لاحقة.</p></details>
+  <details><summary data-ar="هل تفحصون أوراق العقار قبل الشراء؟" data-en="Do you check property documents before buying?">هل تفحصون أوراق العقار قبل الشراء؟</summary><p data-ar="نعم، نراجع سجل الملكية وأي التزامات قائمة على العقار، ونوضح لك كل شيء قبل القرار." data-en="Yes, we review the ownership record and any existing obligations on the property, and explain everything before you decide.">نعم، نراجع سجل الملكية وأي التزامات قائمة على العقار، ونوضح لك كل شيء قبل القرار.</p></details>
+  <details><summary data-ar="أملك عقارا خارج المدينة، هل تديرونه؟" data-en="My property is in another city — can you manage it?">أملك عقارا خارج المدينة، هل تديرونه؟</summary><p data-ar="نغطي حاليا 15 حيا داخل المدينة، وندرس كل حالة على حدة. اترك بياناتك وسنرد عليك خلال 24 ساعة." data-en="We currently cover 15 districts in the city and review each case individually. Leave your details and we will reply within 24 hours.">نغطي حاليا 15 حيا داخل المدينة، وندرس كل حالة على حدة. اترك بياناتك وسنرد عليك خلال 24 ساعة.</p></details>
+  <details><summary data-ar="هل الاستشارة الأولى مجانية فعلا؟" data-en="Is the first consultation really free?">هل الاستشارة الأولى مجانية فعلا؟</summary><p data-ar="نعم، جلسة 30 دقيقة نفهم فيها احتياجك ونجيب على أسئلتك، دون أي التزام." data-en="Yes, a 30-minute session where we understand your need and answer your questions, with no commitment.">نعم، جلسة 30 دقيقة نفهم فيها احتياجك ونجيب على أسئلتك، دون أي التزام.</p></details>
+</section>
+
+<section id="contact" class="rev">
+  <div class="contact">
+    <div class="cinfo">
+      <h2 data-ar="احجز استشارتك المجانية" data-en="Book your free consultation">احجز استشارتك المجانية</h2>
+      <p class="sub" data-ar="اترك بياناتك ويتواصل معك مستشارنا خلال 24 ساعة، أو راسلنا مباشرة على واتساب." data-en="Leave your details and our consultant will reach you within 24 hours, or message us directly on WhatsApp.">اترك بياناتك ويتواصل معك مستشارنا خلال 24 ساعة، أو راسلنا مباشرة على واتساب.</p>
+      <div data-ar="📞 ‎+20 100 234 5678" data-en="📞 +20 100 234 5678">📞 ‎+20 100 234 5678</div>
+      <div data-ar="✉️ hello@darestates.example" data-en="✉️ hello@darestates.example">✉️ hello@darestates.example</div>
+      <div data-ar="🕘 السبت – الخميس، 9 صباحًا – 9 مساءً" data-en="🕘 Sat – Thu, 9 AM – 9 PM">🕘 السبت – الخميس، 9 صباحًا – 9 مساءً</div>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent=ar?'تم الاستلام، سنتواصل معك':'Received, we will reach you';">
+      <input required data-ar-placeholder="الاسم الكامل" data-en-placeholder="Full name" placeholder="الاسم الكامل">
+      <input required type="tel" data-ar-placeholder="رقم الجوال" data-en-placeholder="Phone number" placeholder="رقم الجوال">
+      <select><option data-ar="ما الذي تبحث عنه؟" data-en="What are you looking for?">ما الذي تبحث عنه؟</option><option data-ar="شراء عقار" data-en="Buying a property">شراء عقار</option><option data-ar="بيع عقار" data-en="Selling a property">بيع عقار</option><option data-ar="إيجار" data-en="Renting">إيجار</option><option data-ar="إدارة أملاك" data-en="Property management">إدارة أملاك</option><option data-ar="استشارة استثمارية" data-en="Investment consulting">استشارة استثمارية</option></select>
+      <textarea data-ar-placeholder="تفاصيل إضافية (اختياري)" data-en-placeholder="Extra details (optional)" placeholder="تفاصيل إضافية (اختياري)"></textarea>
+      <button type="submit" data-ar="إرسال الطلب" data-en="Send request">إرسال الطلب</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div data-ar="دار العقارية © 2026 — جميع الحقوق محفوظة" data-en="Dar Estates © 2026 — all rights reserved">دار العقارية © 2026 — جميع الحقوق محفوظة</div>
+  <div data-ar="تصميم تجريبي — جميع الأسماء والأرقام والتقييمات والعقارات لغرض العرض فقط" data-en="Demo concept — all names, figures, reviews and listings are illustrative only">تصميم تجريبي — جميع الأسماء والأرقام والتقييمات والعقارات لغرض العرض فقط</div>
+</footer>
+
+<a class="wa" href="https://wa.me/201002345678" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.3 7L4.5 28l6.2-1.7c1.9 1 3.5 1.4 5.3 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm5.9 16.9c-.3.8-1.5 1.5-2.4 1.6-.6.1-1.4.2-4.2-.9-3.5-1.5-5.8-5-6-5.3-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.6 1.2 2.8.1.2.2.4 0 .7-.4.8-.9 1-.6 1.4.8 1.4 1.8 2.4 3.2 3.1.3.2.5.1.7-.1l1-1.2c.2-.3.5-.2.8-.1l2.6 1.2c.3.2.5.3.6.4.1.2.1.7-.2 1.7z"/></svg></a>
+
+<script>
+let ar = true;
+function toggleLang(){
+  ar = !ar;
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelector('.lang').textContent = ar ? 'English' : 'العربية';
+  document.querySelectorAll('[data-ar]').forEach(e=>{ e.innerHTML = ar ? e.dataset.ar : e.dataset.en; });
+  document.querySelectorAll('[data-ar-placeholder]').forEach(e=>{ e.placeholder = ar ? e.dataset.arPlaceholder : e.dataset.enPlaceholder; });
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
