@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لمّاع | Lamaa — خدمات تنظيف منازل ومكاتب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--sky:#0369a1;--teal:#0891b2;--deep:#0c3a52;--coral:#fb7185;--amber:#f59e0b;--bg:#f4f9fc;--ink:#0f2a3d}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden}
+.demo-banner{background:var(--coral);color:#3d0a14;text-align:center;font-weight:800;font-size:14.5px;padding:9px 14px;letter-spacing:.2px}
+.bar{background:var(--deep);color:#a5ddf3;text-align:center;font-size:13.5px;padding:8px 12px;font-weight:600}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(244,249,252,.88);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(3,105,161,.08)}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:var(--sky)}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15.5px}
+nav a:hover{color:var(--sky)}
+.lang{border:2px solid var(--sky);background:transparent;color:var(--sky);padding:7px 16px;border-radius:20px;font-weight:800;cursor:pointer;font-size:14px}
+.lang:hover{background:var(--sky);color:#fff}
+.hero{min-height:88vh;display:flex;align-items:center;background:linear-gradient(160deg,#0c3a52 0%,#0369a1 55%,#0891b2 100%);color:#fff;padding:0 8%}
+.hero .inner{max-width:660px;animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:7px 16px;border-radius:20px;font-size:14px;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(34px,4.6vw,58px);font-weight:900;line-height:1.25;margin-bottom:18px}
+.hero p{font-size:18px;line-height:1.9;color:#d3ecf7;margin-bottom:30px}
+.cta{display:inline-block;background:var(--coral);color:#3d0a14;font-weight:800;font-size:17px;padding:15px 34px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(251,113,133,.4);transition:.25s}
+.cta:hover{transform:translateY(-3px)}
+.ghost{display:inline-block;border:2px solid rgba(255,255,255,.55);color:#fff;font-weight:700;font-size:16px;padding:13px 28px;border-radius:14px;text-decoration:none;margin-inline-start:12px;transition:.25s}
+.ghost:hover{background:rgba(255,255,255,.12)}
+.rating{margin-top:26px;font-size:15px;color:#ffd98e}
+.marquee{background:var(--deep);color:#7dd3fc;overflow:hidden;white-space:nowrap;padding:13px 0;font-size:17px;font-weight:700}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+[dir="ltr"] .marquee div{animation-name:mqr}
+@keyframes mqr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:88px 7%}
+.rev{opacity:0;transform:translateY(34px);transition:all .8s cubic-bezier(.2,.7,.3,1)}
+.rev.on{opacity:1;transform:none}
+h2{font-size:34px;font-weight:900;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#5b7b8f;margin-bottom:48px;font-size:16.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;text-align:center}
+.stat b{display:block;font-size:40px;font-weight:900;color:var(--teal)}
+.stat span{color:#5b7b8f;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.card{background:#fff;border-radius:22px;padding:32px 28px;box-shadow:0 10px 34px rgba(3,105,161,.07);transition:.3s;border-bottom:4px solid transparent}
+.card:hover{transform:translateY(-8px);border-bottom-color:var(--coral)}
+.card .ic{width:58px;height:58px;border-radius:16px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.card .ic svg{width:28px;height:28px}
+.card h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.card p{color:#5b7b8f;line-height:1.85;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:st}
+.step{background:#fff;border-radius:22px;padding:30px 26px;box-shadow:0 10px 30px rgba(3,105,161,.06);position:relative}
+.step::before{counter-increment:st;content:counter(st);position:absolute;top:-16px;inset-inline-start:22px;width:36px;height:36px;border-radius:50%;background:var(--amber);color:#2b1c05;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.step h3{margin:8px 0 10px;font-size:18px;font-weight:800}
+.step p{color:#5b7b8f;line-height:1.85;font-size:14.5px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;align-items:stretch}
+.plan{background:#fff;border-radius:24px;padding:40px 32px;box-shadow:0 12px 36px rgba(3,105,161,.08);display:flex;flex-direction:column;position:relative}
+.plan.hot{border:2px solid var(--coral);transform:scale(1.03)}
+.plan.hot::after{content:attr(data-hot);position:absolute;top:-14px;inset-inline-start:calc(50% - 60px);background:var(--coral);color:#3d0a14;font-weight:800;font-size:13px;padding:6px 18px;border-radius:16px}
+.plan h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.plan .pr{font-size:42px;font-weight:900;color:var(--sky);margin-bottom:20px}
+.plan .pr small{font-size:15px;color:#5b7b8f;font-weight:600}
+.plan ul{list-style:none;margin-bottom:26px;flex:1}
+.plan li{padding:9px 0;border-bottom:1px dashed #e2eef5;font-size:15px;font-weight:600}
+.plan li::before{content:"✓";color:var(--teal);font-weight:900;margin-inline-end:9px}
+.btn{display:block;text-align:center;background:var(--deep);color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:12px;transition:.25s}
+.btn:hover{background:var(--sky)}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.t{background:#fff;border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(3,105,161,.07)}
+.t .stars{color:var(--amber);font-size:17px;margin-bottom:12px}
+.t p{line-height:1.9;color:#33566b;font-size:15.5px;margin-bottom:14px}
+.t b{font-size:15px}
+.t small{display:block;color:#8aa4b5;font-size:13px}
+details{background:#fff;border-radius:16px;margin-bottom:14px;box-shadow:0 6px 22px rgba(3,105,161,.07);overflow:hidden}
+summary{padding:20px 24px;font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"+";font-size:22px;color:var(--sky);font-weight:900}
+details[open] summary::after{content:"−"}
+details p{padding:0 24px 20px;color:#5b7b8f;line-height:1.9;font-size:15px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:44px;background:linear-gradient(140deg,var(--deep),var(--sky));border-radius:30px;padding:54px 6%;color:#fff}
+.contact h2{text-align:start;color:#fff;margin-bottom:10px}
+.contact .sub{text-align:start;color:#a5ddf3;margin-bottom:22px}
+.cinfo div{margin-bottom:14px;font-size:16px;font-weight:600}
+form{display:flex;flex-direction:column;gap:14px}
+input,select,textarea{padding:14px 16px;border-radius:12px;border:0;font-size:15px;font-family:inherit;background:#fff}
+textarea{resize:vertical;min-height:96px}
+form button{background:var(--amber);color:#2b1c05;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:16.5px;cursor:pointer}
+footer{background:var(--deep);color:#a5d3e8;padding:34px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:14.5px}
+.wa{position:fixed;bottom:24px;inset-inline-start:24px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.28);z-index:60}
+.wa svg{width:32px;height:32px;fill:#fff}
+@media(max-width:820px){nav a:not(.lang){display:none}.contact{grid-template-columns:1fr;padding:40px 7%}.hero .inner{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="demo-banner" data-ar="تصميم تجريبي لعرض جودة العمل — ليس شركة حقيقية ولا بيانات حقيقية" data-en="Demo concept to showcase work quality — not a real business, no real data">تصميم تجريبي لعرض جودة العمل — ليس شركة حقيقية ولا بيانات حقيقية</div>
+<div class="bar" data-ar="فحص وتسعير مجاني داخل المدينة — احجز موعدك اليوم" data-en="Free inspection and quote within the city — book your slot today">فحص وتسعير مجاني داخل المدينة — احجز موعدك اليوم</div>
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c1.8 3.8 4.6 6 8 7-3.4 1-6.2 3.2-8 7-1.8-3.8-4.6-6-8-7 3.4-1 6.2-3.2 8-7z" fill="#0891b2"/><circle cx="19" cy="17" r="2.4" fill="#0369a1"/><circle cx="5" cy="19" r="1.6" fill="#fb7185"/></svg><div data-ar="لمّـ<span>اع</span>" data-en="La<span>maa</span>">لمّـ<span>اع</span></div></div>
+  <nav>
+    <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+    <a href="#how" data-ar="كيف نعمل" data-en="How we work">كيف نعمل</a>
+    <a href="#plans" data-ar="الباقات" data-en="Plans">الباقات</a>
+    <a href="#faq" data-ar="الأسئلة" data-en="FAQ">الأسئلة</a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+  </nav>
+  <button class="lang" onclick="toggleLang()">English</button>
+</header>
+
+<div class="hero">
+  <div class="inner">
+    <div class="kicker" data-ar="تنظيف منازل • مكاتب • تعقيم" data-en="Home cleaning • Offices • Disinfection">تنظيف منازل • مكاتب • تعقيم</div>
+    <h1 data-ar="بيت يلمع من أول زيارة، وأنت مرتاح" data-en="A spotless home from the first visit, while you relax">بيت يلمع من أول زيارة، وأنت مرتاح</h1>
+    <p data-ar="فريق مدرب يصل في الموعد بمعداته ومواده الآمنة، ويسلّمك المكان نظيفًا بمعايير واضحة وقابلة للقياس — وإن لم تعجبك النتيجة نعود مجانًا." data-en="A trained team arrives on time with its own equipment and safe products, and hands over a measurably clean place — if you are not happy, we come back free of charge.">فريق مدرب يصل في الموعد بمعداته ومواده الآمنة، ويسلّمك المكان نظيفًا بمعايير واضحة وقابلة للقياس — وإن لم تعجبك النتيجة نعود مجانًا.</p>
+    <a class="cta" href="#contact" data-ar="احجز تنظيفتك الأولى" data-en="Book your first clean">احجز تنظيفتك الأولى</a>
+    <a class="ghost" href="#services" data-ar="تصفح الخدمات" data-en="Browse services">تصفح الخدمات</a>
+    <div class="rating" data-ar="★★★★★ تقييم تجريبي لغرض عرض التصميم" data-en="★★★★★ Sample rating for design illustration">★★★★★ تقييم تجريبي لغرض عرض التصميم</div>
+  </div>
+</div>
+
+<div class="marquee"><div>
+<span data-ar="تنظيف عميق ✦ تنظيف مكاتب ✦ غسيل كنب وسجاد ✦ تعقيم ✦ تنظيف بعد التشطيب ✦ مواد آمنة ✦ فريق مدرب ✦ رضاك مضمون ✦ " data-en="Deep cleaning ✦ Office cleaning ✦ Sofa &amp; carpet washing ✦ Disinfection ✦ Post-renovation cleaning ✦ Safe products ✦ Trained team ✦ Satisfaction guaranteed ✦ ">تنظيف عميق ✦ تنظيف مكاتب ✦ غسيل كنب وسجاد ✦ تعقيم ✦ تنظيف بعد التشطيب ✦ مواد آمنة ✦ فريق مدرب ✦ رضاك مضمون ✦ </span>
+<span data-ar="تنظيف عميق ✦ تنظيف مكاتب ✦ غسيل كنب وسجاد ✦ تعقيم ✦ تنظيف بعد التشطيب ✦ مواد آمنة ✦ فريق مدرب ✦ رضاك مضمون ✦ " data-en="Deep cleaning ✦ Office cleaning ✦ Sofa &amp; carpet washing ✦ Disinfection ✦ Post-renovation cleaning ✦ Safe products ✦ Trained team ✦ Satisfaction guaranteed ✦ ">تنظيف عميق ✦ تنظيف مكاتب ✦ غسيل كنب وسجاد ✦ تعقيم ✦ تنظيف بعد التشطيب ✦ مواد آمنة ✦ فريق مدرب ✦ رضاك مضمون ✦ </span>
+</div></div>
+
+<section class="rev">
+  <div class="stats">
+    <div class="stat"><b>+1200</b><span data-ar="زيارة تنظيف منفذة" data-en="Cleaning visits done">زيارة تنظيف منفذة</span></div>
+    <div class="stat"><b>96%</b><span data-ar="عملاء يعودون لزيارة ثانية" data-en="Customers book a second visit">عملاء يعودون لزيارة ثانية</span></div>
+    <div class="stat"><b>48</b><span data-ar="ساعة كحد أقصى للموعد" data-en="Hours max to your slot">ساعة كحد أقصى للموعد</span></div>
+    <div class="stat"><b>7</b><span data-ar="أيام في الأسبوع" data-en="Days a week">أيام في الأسبوع</span></div>
+  </div>
+  <p class="sub" style="margin-top:18px" data-ar="أرقام تجريبية لغرض عرض التصميم فقط" data-en="Sample figures for design illustration only">أرقام تجريبية لغرض عرض التصميم فقط</p>
+</section>
+
+<section id="services" class="rev">
+  <h2 data-ar="خدماتنا" data-en="Our services">خدماتنا</h2>
+  <p class="sub" data-ar="من تنظيف أسبوعي سريع إلى تنظيف عميق شامل — للمنازل والمكاتب" data-en="From a quick weekly clean to a full deep clean — for homes and offices">من تنظيف أسبوعي سريع إلى تنظيف عميق شامل — للمنازل والمكاتب</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z" stroke="#0369a1" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></div><h3 data-ar="تنظيف منازل دوري" data-en="Regular home cleaning">تنظيف منازل دوري</h3><p data-ar="زيارة أسبوعية أو نصف شهرية بجدول ثابت: أرضيات، أسطح، حمامات، ومطبخ بقائمة تحقق واضحة." data-en="A weekly or biweekly visit on a fixed schedule: floors, surfaces, bathrooms and kitchen with a clear checklist.">زيارة أسبوعية أو نصف شهرية بجدول ثابت: أرضيات، أسطح، حمامات، ومطبخ بقائمة تحقق واضحة.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 21v-3M18.4 18.4l-2.1-2.1M21 12h-3M18.4 5.6l-2.1 2.1" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="#0369a1" stroke-width="1.8"/></svg></div><h3 data-ar="تنظيف عميق" data-en="Deep cleaning">تنظيف عميق</h3><p data-ar="تنظيف شامل لكل ركن: خلف الأجهزة، داخل الخزائن، الدهون المتراكمة، وتفاصيل لا تصلها الزيارة العادية." data-en="A full top-to-bottom clean: behind appliances, inside cabinets, built-up grease, and the details a regular visit misses.">تنظيف شامل لكل ركن: خلف الأجهزة، داخل الخزائن، الدهون المتراكمة، وتفاصيل لا تصلها الزيارة العادية.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="12" rx="2" stroke="#0369a1" stroke-width="1.8"/><path d="M9 21h6M12 17v4" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3 data-ar="تنظيف مكاتب وشركات" data-en="Office &amp; business cleaning">تنظيف مكاتب وشركات</h3><p data-ar="عقود دورية للمكاتب والمحلات: قبل الدوام أو بعده، بفريق ثابت يعرف المكان وتقارير إنجاز." data-en="Recurring contracts for offices and shops: before or after work hours, with a consistent team and completion reports.">عقود دورية للمكاتب والمحلات: قبل الدوام أو بعده، بفريق ثابت يعرف المكان وتقارير إنجاز.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M4 11h16M4 11v6a2 2 0 002 2h12a2 2 0 002-2v-6" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3 data-ar="غسيل كنب وسجاد" data-en="Sofa &amp; carpet washing">غسيل كنب وسجاد</h3><p data-ar="غسيل بالبخار ومواد مخصصة للأقمشة: كنب، سجاد، ستائر، ومراتب — مع تجفيف سريع." data-en="Steam washing with fabric-safe products: sofas, carpets, curtains and mattresses — with fast drying.">غسيل بالبخار ومواد مخصصة للأقمشة: كنب، سجاد، ستائر، ومراتب — مع تجفيف سريع.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3.5v5.2c0 5-3.4 9.6-8 11.3-4.6-1.7-8-6.3-8-11.3V5.5L12 2z" stroke="#0369a1" stroke-width="1.8" fill="none"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 data-ar="تعقيم وتطهير" data-en="Disinfection">تعقيم وتطهير</h3><p data-ar="تعقيم للأسطح عالية اللمس والمداخل والحمامات بمواد آمنة على الأطفال وكبار السن." data-en="Disinfection of high-touch surfaces, entrances and bathrooms with products safe for children and seniors.">تعقيم للأسطح عالية اللمس والمداخل والحمامات بمواد آمنة على الأطفال وكبار السن.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 data-ar="تنظيف بعد التشطيب" data-en="Post-renovation cleaning">تنظيف بعد التشطيب</h3><p data-ar="إزالة الغبار والبواقي بعد الدهانات والتشطيبات: زجاج، أرضيات، ومنافذ — لاستلام جاهز للسكن." data-en="Dust and residue removal after painting and fit-outs: glass, floors and vents — ready to move in.">إزالة الغبار والبواقي بعد الدهانات والتشطيبات: زجاج، أرضيات، ومنافذ — لاستلام جاهز للسكن.</p></div>
+  </div>
+</section>
+
+<section id="how" class="rev">
+  <h2 data-ar="كيف نعمل" data-en="How we work">كيف نعمل</h2>
+  <p class="sub" data-ar="أربع خطوات واضحة من الحجز حتى التسليم" data-en="Four clear steps from booking to handover">أربع خطوات واضحة من الحجز حتى التسليم</p>
+  <div class="steps">
+    <div class="step"><h3 data-ar="احجز موعدك" data-en="Book your slot">احجز موعدك</h3><p data-ar="اختر الخدمة والوقت المناسب، وأخبرنا بمساحة المكان وعدد الغرف لتحديد السعر بدقة." data-en="Pick the service and a suitable time, and tell us the size and room count for an accurate quote.">اختر الخدمة والوقت المناسب، وأخبرنا بمساحة المكان وعدد الغرف لتحديد السعر بدقة.</p></div>
+    <div class="step"><h3 data-ar="تسعير شفاف" data-en="Transparent quote">تسعير شفاف</h3><p data-ar="سعر نهائي مكتوب قبل البدء — لا مفاجآت ولا إضافات بعد الوصول." data-en="A final written price before we start — no surprises, no add-ons after arrival.">سعر نهائي مكتوب قبل البدء — لا مفاجآت ولا إضافات بعد الوصول.</p></div>
+    <div class="step"><h3 data-ar="التنفيذ" data-en="The clean">التنفيذ</h3><p data-ar="فريق مدرب يعمل بقائمة تحقق لكل غرفة، ويستخدم معداته ومواده الآمنة الخاصة." data-en="A trained team works from a per-room checklist using its own equipment and safe products.">فريق مدرب يعمل بقائمة تحقق لكل غرفة، ويستخدم معداته ومواده الآمنة الخاصة.</p></div>
+    <div class="step"><h3 data-ar="استلام وضمان" data-en="Handover &amp; guarantee">استلام وضمان</h3><p data-ar="تراجع النتيجة مع المشرف، وأي ملاحظة تُحل فورًا — وإن لم تقتنع نعود مجانًا خلال 48 ساعة." data-en="You review the result with the supervisor, any note is fixed on the spot — or we return free within 48 hours.">تراجع النتيجة مع المشرف، وأي ملاحظة تُحل فورًا — وإن لم تقتنع نعود مجانًا خلال 48 ساعة.</p></div>
+  </div>
+</section>
+
+<section id="plans" class="rev">
+  <h2 data-ar="باقات الأسعار" data-en="Pricing plans">باقات الأسعار</h2>
+  <p class="sub" data-ar="أسعار ثابتة بلا مفاجآت — الفحص والتسعير مجانيان" data-en="Fixed prices, no surprises — inspection and quote are free">أسعار ثابتة بلا مفاجآت — الفحص والتسعير مجانيان</p>
+  <div class="plans">
+    <div class="plan"><h3 data-ar="زيارة واحدة" data-en="One-time visit">زيارة واحدة</h3><div class="pr">$39 <small data-ar="/ زيارة" data-en="/ visit">/ زيارة</small></div><ul><li data-ar="شقة حتى غرفتين" data-en="Apartment up to 2 rooms">شقة حتى غرفتين</li><li data-ar="تنظيف أساسي شامل" data-en="Full basic cleaning">تنظيف أساسي شامل</li><li data-ar="معدات ومواد الفريق" data-en="Team equipment and products">معدات ومواد الفريق</li><li data-ar="مدة الزيارة حتى 3 ساعات" data-en="Visit up to 3 hours">مدة الزيارة حتى 3 ساعات</li></ul><a href="#contact" class="btn" data-ar="احجزها الآن" data-en="Book now">احجزها الآن</a></div>
+    <div class="plan hot" data-hot="الأكثر طلبًا" data-hot-en="Most popular"><h3 data-ar="تنظيف عميق" data-en="Deep clean">تنظيف عميق</h3><div class="pr">$89 <small data-ar="/ زيارة" data-en="/ visit">/ زيارة</small></div><ul><li data-ar="كل الغرف من أعلى لأسفل" data-en="Every room, top to bottom">كل الغرف من أعلى لأسفل</li><li data-ar="داخل الخزائن وخلف الأجهزة" data-en="Inside cabinets, behind appliances">داخل الخزائن وخلف الأجهزة</li><li data-ar="تعقيم الحمامات والمطبخ" data-en="Bathroom &amp; kitchen disinfection">تعقيم الحمامات والمطبخ</li><li data-ar="غسيل زجاج داخلي" data-en="Interior glass washing">غسيل زجاج داخلي</li><li data-ar="ضمان عودة مجانية 48 ساعة" data-en="Free 48-hour return guarantee">ضمان عودة مجانية 48 ساعة</li></ul><a href="#contact" class="btn" data-ar="احجزها الآن" data-en="Book now">احجزها الآن</a></div>
+    <div class="plan"><h3 data-ar="اشتراك شهري" data-en="Monthly plan">اشتراك شهري</h3><div class="pr">$29 <small data-ar="/ زيارة أسبوعية" data-en="/ weekly visit">/ زيارة أسبوعية</small></div><ul><li data-ar="4 زيارات شهريًا بجدول ثابت" data-en="4 visits a month on a fixed schedule">4 زيارات شهريًا بجدول ثابت</li><li data-ar="فريق ثابت يعرف بيتك" data-en="A consistent team that knows your home">فريق ثابت يعرف بيتك</li><li data-ar="أولوية في المواعيد" data-en="Priority scheduling">أولوية في المواعيد</li><li data-ar="إلغاء في أي وقت" data-en="Cancel anytime">إلغاء في أي وقت</li></ul><a href="#contact" class="btn" data-ar="اطلب عرض سعر" data-en="Get a quote">اطلب عرض سعر</a></div>
+  </div>
+</section>
+
+<section class="rev">
+  <h2 data-ar="ماذا يقول عملاؤنا" data-en="What our customers say">ماذا يقول عملاؤنا</h2>
+  <p class="sub" data-ar="نماذج تقييمات توضيحية — ليست آراء عملاء حقيقيين" data-en="Sample placeholder testimonials — not real customer reviews">نماذج تقييمات توضيحية — ليست آراء عملاء حقيقيين</p>
+  <div class="testi">
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«الفريق وصل في الموعد بالدقيقة، وسلّمني البيت في ثلاث ساعات أنظف مما توقعت بمراحل.»" data-en="“The team arrived on the minute, and handed me the house in three hours, far cleaner than I expected.”">«الفريق وصل في الموعد بالدقيقة، وسلّمني البيت في ثلاث ساعات أنظف مما توقعت بمراحل.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</small></div>
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«اشتراكنا الشهري للمكتب وفر علينا هم النظافة تمامًا، وتقارير الإنجاز بعد كل زيارة واضحة.»" data-en="“Our monthly office plan took cleaning off our minds completely, and the report after each visit is clear.”">«اشتراكنا الشهري للمكتب وفر علينا هم النظافة تمامًا، وتقارير الإنجاز بعد كل زيارة واضحة.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</small></div>
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«غسيل الكنب بالبخار أعاده كأنه جديد، وجف في نفس اليوم. تعامل محترم وسعر كما اتفقنا تمامًا.»" data-en="“Steam washing made the sofa look new, and it dried the same day. Respectful service, price exactly as agreed.”">«غسيل الكنب بالبخار أعاده كأنه جديد، وجف في نفس اليوم. تعامل محترم وسعر كما اتفقنا تمامًا.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</small></div>
+  </div>
+</section>
+
+<section id="faq" class="rev">
+  <h2 data-ar="أسئلة شائعة" data-en="Common questions">أسئلة شائعة</h2>
+  <p class="sub" data-ar="كل ما تريد معرفته قبل الحجز" data-en="Everything you want to know before booking">كل ما تريد معرفته قبل الحجز</p>
+  <details><summary data-ar="هل أحتاج لتجهيز أي مواد أو معدات؟" data-en="Do I need to prepare any products or equipment?">هل أحتاج لتجهيز أي مواد أو معدات؟</summary><p data-ar="لا، الفريق يصل بكل ما يلزم من معدات ومواد آمنة. إن فضّلت مواد معينة لديك أخبرنا مسبقًا." data-en="No, the team arrives with all needed equipment and safe products. If you prefer specific products of yours, tell us in advance.">لا، الفريق يصل بكل ما يلزم من معدات ومواد آمنة. إن فضّلت مواد معينة لديك أخبرنا مسبقًا.</p></details>
+  <details><summary data-ar="كم تستغرق الزيارة؟" data-en="How long does a visit take?">كم تستغرق الزيارة؟</summary><p data-ar="التنظيف الأساسي من ساعتين إلى ثلاث، والتنظيف العميق من أربع إلى ست ساعات حسب المساحة." data-en="A basic clean takes two to three hours; a deep clean four to six depending on size.">التنظيف الأساسي من ساعتين إلى ثلاث، والتنظيف العميق من أربع إلى ست ساعات حسب المساحة.</p></details>
+  <details><summary data-ar="ماذا لو لم تعجبني النتيجة؟" data-en="What if I am not happy with the result?">ماذا لو لم تعجبني النتيجة؟</summary><p data-ar="راجع المكان مع المشرف قبل مغادرة الفريق، وأي ملاحظة تُحل فورًا. وبعد الزيارة، نعود مجانًا خلال 48 ساعة إن لم تقتنع." data-en="Review the place with the supervisor before the team leaves; any note is fixed on the spot. After the visit, we return free within 48 hours if you are not convinced.">راجع المكان مع المشرف قبل مغادرة الفريق، وأي ملاحظة تُحل فورًا. وبعد الزيارة، نعود مجانًا خلال 48 ساعة إن لم تقتنع.</p></details>
+  <details><summary data-ar="هل يمكن تثبيت موعد أسبوعي ثابت؟" data-en="Can I fix a recurring weekly slot?">هل يمكن تثبيت موعد أسبوعي ثابت؟</summary><p data-ar="نعم، في الاشتراك الشهري يثبت موعدك ويصلك نفس الفريق في نفس التوقيت كل أسبوع." data-en="Yes, with the monthly plan your slot is fixed and the same team arrives at the same time every week.">نعم، في الاشتراك الشهري يثبت موعدك ويصلك نفس الفريق في نفس التوقيت كل أسبوع.</p></details>
+</section>
+
+<section id="contact" class="rev">
+  <div class="contact">
+    <div class="cinfo">
+      <h2 data-ar="احجز فحصك المجاني" data-en="Book your free inspection">احجز فحصك المجاني</h2>
+      <p class="sub" data-ar="اترك بياناتك ويتصل بك فريقنا خلال ساعة عمل واحدة، أو راسلنا مباشرة على واتساب." data-en="Leave your details and our team will call you within one working hour, or message us directly on WhatsApp.">اترك بياناتك ويتصل بك فريقنا خلال ساعة عمل واحدة، أو راسلنا مباشرة على واتساب.</p>
+      <div data-ar="📞 ‎+20 100 234 5678" data-en="📞 +20 100 234 5678">📞 ‎+20 100 234 5678</div>
+      <div data-ar="✉️ hello@lamaaclean.example" data-en="✉️ hello@lamaaclean.example">✉️ hello@lamaaclean.example</div>
+      <div data-ar="🕘 السبت – الخميس، 9 صباحًا – 10 مساءً" data-en="🕘 Sat – Thu, 9 AM – 10 PM">🕘 السبت – الخميس، 9 صباحًا – 10 مساءً</div>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent=ar?'تم الاستلام، سنتصل بك':'Received, we will call you';">
+      <input required data-ar-placeholder="الاسم الكامل" data-en-placeholder="Full name" placeholder="الاسم الكامل">
+      <input required type="tel" data-ar-placeholder="رقم الجوال" data-en-placeholder="Phone number" placeholder="رقم الجوال">
+      <select><option data-ar="نوع الخدمة" data-en="Service type">نوع الخدمة</option><option data-ar="تنظيف دوري" data-en="Regular cleaning">تنظيف دوري</option><option data-ar="تنظيف عميق" data-en="Deep cleaning">تنظيف عميق</option><option data-ar="غسيل كنب وسجاد" data-en="Sofa &amp; carpet">غسيل كنب وسجاد</option><option data-ar="عقد مكتب" data-en="Office contract">عقد مكتب</option></select>
+      <textarea data-ar-placeholder="تفاصيل إضافية (اختياري)" data-en-placeholder="Extra details (optional)" placeholder="تفاصيل إضافية (اختياري)"></textarea>
+      <button type="submit" data-ar="إرسال الطلب" data-en="Send request">إرسال الطلب</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div data-ar="لمّاع © 2026 — جميع الحقوق محفوظة" data-en="Lamaa © 2026 — all rights reserved">لمّاع © 2026 — جميع الحقوق محفوظة</div>
+  <div data-ar="تصميم تجريبي — جميع الأسماء والأرقام والتقييمات لغرض العرض فقط" data-en="Demo concept — all names, figures and reviews are illustrative only">تصميم تجريبي — جميع الأسماء والأرقام والتقييمات لغرض العرض فقط</div>
+</footer>
+
+<a class="wa" href="https://wa.me/201002345678" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.3 7L4.5 28l6.2-1.7c1.9 1 3.5 1.4 5.3 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm5.9 16.9c-.3.8-1.5 1.5-2.4 1.6-.6.1-1.4.2-4.2-.9-3.5-1.5-5.8-5-6-5.3-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.6 1.2 2.8.1.2.2.4 0 .7-.4.8-.9 1-.6 1.4.8 1.4 1.8 2.4 3.2 3.1.3.2.5.1.7-.1l1-1.2c.2-.3.5-.2.8-.1l2.6 1.2c.3.2.5.3.6.4.1.2.1.7-.2 1.7z"/></svg></a>
+
+<script>
+let ar = true;
+function toggleLang(){
+  ar = !ar;
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelector('.lang').textContent = ar ? 'English' : 'العربية';
+  document.querySelectorAll('[data-ar]').forEach(e=>{ e.innerHTML = ar ? e.dataset.ar : e.dataset.en; });
+  document.querySelectorAll('[data-ar-placeholder]').forEach(e=>{ e.placeholder = ar ? e.dataset.arPlaceholder : e.dataset.enPlaceholder; });
+  document.querySelectorAll('[data-hot-en]').forEach(e=>{ e.dataset.hot = ar ? 'الأكثر طلبًا' : e.dataset.hotEn; });
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
