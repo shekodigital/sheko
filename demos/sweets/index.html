@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حلواني البركة | Al-Baraka Sweets</title>
+<style>
+:root{--brown:#3d2418;--caramel:#c98a3d;--gold:#e0aa5e;--cream:#faf5ef;--ink:#2b1c12;--green:#22b358}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);overflow-x:hidden}
+.bar{background:var(--brown);color:#e9d9c8;text-align:center;font-size:13px;padding:8px}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(250,245,239,.85);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(61,36,24,.08)}
+.logo{font-size:26px;font-weight:800;color:var(--brown)}
+.logo span{color:var(--caramel)}
+nav a{color:var(--ink);text-decoration:none;margin:0 13px;font-size:15px;font-weight:600;transition:.25s}
+nav a:hover{color:var(--caramel)}
+.lang{background:var(--brown);color:#fff;border:0;padding:9px 20px;border-radius:24px;cursor:pointer;font-weight:700;font-size:14px;transition:.25s}
+.lang:hover{background:var(--caramel)}
+.hero{min-height:92vh;display:flex;align-items:center;background:linear-gradient(105deg,rgba(30,16,8,.88) 25%,rgba(30,16,8,.45)),url('img/u_1551024506-0bccd828d307.jpg') center/cover;color:#fff;padding:0 8%}
+.hero .inner{max-width:640px;animation:up .9s ease both}
+.hero .kicker{letter-spacing:4px;font-size:14px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:56px;line-height:1.25;margin-bottom:18px}
+.hero p{font-size:19px;line-height:1.9;opacity:.92;margin-bottom:30px}
+.cta{display:inline-block;background:var(--caramel);color:#fff;padding:16px 38px;border-radius:32px;text-decoration:none;font-weight:800;font-size:17px;margin-inline-end:14px;transition:.3s;box-shadow:0 10px 30px rgba(201,138,61,.4)}
+.cta:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(201,138,61,.5)}
+.ghost{display:inline-block;border:2px solid rgba(255,255,255,.6);color:#fff;padding:14px 34px;border-radius:32px;text-decoration:none;font-weight:700;transition:.3s}
+.ghost:hover{background:#fff;color:var(--brown)}
+.rating{margin-top:26px;font-size:15px;color:#ffd98e}
+.demo-banner{background:var(--gold);color:#2b1c12;text-align:center;font-weight:800;font-size:14.5px;padding:9px 14px;letter-spacing:.2px}
+.marquee{background:var(--brown);color:var(--gold);overflow:hidden;white-space:nowrap;padding:13px 0;font-size:17px;font-weight:700}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+[dir="ltr"] .marquee div{animation-name:mqr}
+@keyframes mqr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:88px 7%}
+h2{font-size:38px;color:var(--brown);text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:#8a7a6c;margin-bottom:52px;font-size:17px}
+.rev{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+.rev.on{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;text-align:center}
+.stat b{font-size:46px;color:var(--caramel);display:block}
+.stat span{color:#8a7a6c;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(61,36,24,.09);transition:.35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 44px rgba(61,36,24,.16)}
+.card .ph{height:230px;background-size:cover;background-position:center;transition:.5s}
+.card:hover .ph{transform:scale(1.06)}
+.card .bd{padding:22px}
+.card h3{color:var(--brown);font-size:19px;margin-bottom:6px}
+.card p{color:#8a7a6c;font-size:14px;line-height:1.7}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.price b{color:var(--caramel);font-size:19px}
+.price a{background:var(--brown);color:#fff;font-size:13px;padding:8px 16px;border-radius:18px;text-decoration:none;transition:.25s}
+.price a:hover{background:var(--caramel)}
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;background:#fff}
+.about .im{height:430px;border-radius:24px;background:url('img/u_1610450949065-1f2841536c88.jpg') center/cover;box-shadow:0 24px 60px rgba(61,36,24,.22)}
+.about h2{text-align:start}
+.about p{line-height:2;color:#6d5c4f;margin:14px 0 22px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat div{background:var(--cream);border-radius:14px;padding:14px 16px;font-weight:700;color:var(--brown);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.gal div{height:250px;border-radius:18px;background-size:cover;background-position:center;transition:.4s;cursor:pointer}
+.gal div:hover{transform:scale(1.03);box-shadow:0 18px 40px rgba(61,36,24,.25)}
+.tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.t{background:#fff;border-radius:20px;padding:30px;box-shadow:0 8px 30px rgba(61,36,24,.08)}
+.t .stars{color:#f4b942;margin-bottom:12px;letter-spacing:3px}
+.t p{line-height:1.9;color:#6d5c4f;font-size:15px;margin-bottom:18px}
+.t .who{display:flex;align-items:center;gap:12px}
+.t .av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px}
+.t .who b{color:var(--brown);display:block;font-size:15px}
+.t .who span{color:#a3938a;font-size:13px}
+.faq{max-width:760px;margin:0 auto}
+.q{background:#fff;border-radius:16px;margin-bottom:14px;box-shadow:0 4px 18px rgba(61,36,24,.07);overflow:hidden}
+.q button{width:100%;text-align:start;background:none;border:0;padding:20px 24px;font-size:16px;font-weight:700;color:var(--brown);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.q .a{max-height:0;overflow:hidden;transition:.4s;color:#6d5c4f;line-height:1.9;padding:0 24px;font-size:15px}
+.q.open .a{max-height:200px;padding:0 24px 20px}
+.q .ic{color:var(--caramel);font-size:22px;transition:.3s}
+.q.open .ic{transform:rotate(45deg)}
+.band{background:linear-gradient(120deg,var(--brown),#6b4226);color:#fff;text-align:center;border-radius:28px;padding:64px 8%;margin:0 7%}
+.band h2{color:#fff}
+.band p{opacity:.9;margin-bottom:30px;font-size:17px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;padding:16px 40px;border-radius:34px;text-decoration:none;font-weight:800;font-size:18px;transition:.3s;box-shadow:0 12px 30px rgba(34,179,88,.4)}
+.wa:hover{transform:translateY(-3px)}
+footer{background:var(--brown);color:#c8b3a3;padding:44px 7% 28px;text-align:center}
+footer .logo{color:#fff}
+footer nav{margin:18px 0}
+footer nav a{color:#c8b3a3;font-size:14px}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.about{grid-template-columns:1fr}.hero h1{font-size:38px}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="demo-banner" data-ar="تصميم تجريبي لعرض جودة العمل — ليس محلًا حقيقيًا ولا بيانات حقيقية" data-en="Demo concept to showcase work quality — not a real shop, no real data">تصميم تجريبي لعرض جودة العمل — ليس محلًا حقيقيًا ولا بيانات حقيقية</div>
+<div class="bar" data-ar="توصيل مجاني للطلبات فوق 300 جنيه داخل سوهاج" data-en="Free delivery in Sohag for orders over 300 EGP">توصيل مجاني للطلبات فوق 300 جنيه داخل سوهاج</div>
+<header>
+  <div class="logo">حلواني <span>البركة</span></div>
+  <nav>
+    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#menu" data-ar="التشكيلة" data-en="Menu">التشكيلة</a>
+    <a href="#about" data-ar="حكايتنا" data-en="Our story">حكايتنا</a>
+    <a href="#gallery" data-ar="المعرض" data-en="Gallery">المعرض</a>
+    <a href="#faq" data-ar="الأسئلة" data-en="FAQ">الأسئلة</a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+  </nav>
+  <button class="lang" onclick="toggleLang()">English</button>
+</header>
+
+<div class="hero" id="home">
+  <div class="inner">
+    <div class="kicker" data-ar="حلويات شرقية وغربية منذ 1998" data-en="Oriental & western sweets since 1998">حلويات شرقية وغربية منذ 1998</div>
+    <h1 data-ar="الطعم اللي يجمع العيلة على سفرة واحدة" data-en="The taste that gathers the family at one table">الطعم اللي يجمع العيلة على سفرة واحدة</h1>
+    <p data-ar="كل حاجة بتتعمل في نفس اليوم بمكونات مختارة: سمن بلدي، فستق حلبي، وعسل نحل طبيعي. اطلب أونلاين والتوصيل لحد باب البيت." data-en="Everything is made fresh the same day with selected ingredients: pure ghee, Aleppo pistachios and natural honey. Order online, delivered to your door.">كل حاجة بتتعمل في نفس اليوم بمكونات مختارة: سمن بلدي، فستق حلبي، وعسل نحل طبيعي. اطلب أونلاين والتوصيل لحد باب البيت.</p>
+    <a class="cta" href="#menu" data-ar="شوف التشكيلة" data-en="See the menu">شوف التشكيلة</a>
+    <a class="ghost" href="#contact" data-ar="اطلب واتساب" data-en="Order on WhatsApp">اطلب واتساب</a>
+    <div class="rating" data-ar="★★★★★ تقييم تجريبي لغرض عرض التصميم" data-en="★★★★★ Sample rating for design illustration">★★★★★ تقييم تجريبي لغرض عرض التصميم</div>
+  </div>
+</div>
+
+<div class="marquee"><div data-ar="&nbsp;كنافة نابلسية • بقلاوة بالفستق • معمول العيد • تيراميسو • تورتات مناسبات • بانا كوتا • كوكيز بلجيكي •&nbsp;كنافة نابلسية • بقلاوة بالفستق • معمول العيد • تيراميسو • تورتات مناسبات • بانا كوتا • كوكيز بلجيكي •" data-en="&nbsp;Nabulsi kunafa • Pistachio baklava • Maamoul • Tiramisu • Occasion cakes • Panna cotta • Belgian cookies •&nbsp;Nabulsi kunafa • Pistachio baklava • Maamoul • Tiramisu • Occasion cakes • Panna cotta • Belgian cookies •">&nbsp;كنافة نابلسية • بقلاوة بالفستق • معمول العيد • تيراميسو • تورتات مناسبات • بانا كوتا • كوكيز بلجيكي •&nbsp;كنافة نابلسية • بقلاوة بالفستق • معمول العيد • تيراميسو • تورتات مناسبات • بانا كوتا • كوكيز بلجيكي •</div></div>
+
+<section>
+  <div class="stats rev">
+    <div class="stat"><b data-n="27">0</b><span data-ar="سنة خبرة" data-en="Years of experience">سنة خبرة</span></div>
+    <div class="stat"><b data-n="40">0</b><span data-ar="صنف حلويات" data-en="Dessert items">صنف حلويات</span></div>
+    <div class="stat"><b data-n="15000">0</b><span data-ar="عميل سعيد" data-en="Happy customers">عميل سعيد</span></div>
+    <div class="stat"><b data-n="900">0</b><span data-ar="مناسبة وفرحة" data-en="Events served">مناسبة وفرحة</span></div>
+  </div>
+  <p style="text-align:center;margin-top:18px;color:#8a7365;font-size:14px" data-ar="أرقام تجريبية لغرض عرض التصميم فقط" data-en="Sample figures for design illustration only">أرقام تجريبية لغرض عرض التصميم فقط</p>
+</section>
+
+<section id="menu" style="background:#fff">
+  <h2 class="rev" data-ar="التشكيلة المميزة" data-en="Signature selection">التشكيلة المميزة</h2>
+  <p class="sub rev" data-ar="أكتر الأصناف طلبًا عندنا، متجهزة يوميًا" data-en="Our most ordered items, prepared daily">أكتر الأصناف طلبًا عندنا، متجهزة يوميًا</p>
+  <div class="grid">
+    <div class="card rev"><div class="ph" style="background-image:url('img/u_1571115177098-24ec42ed204d.jpg')"></div><div class="bd"><h3 data-ar="تيراميسو كلاسيك" data-en="Classic tiramisu">تيراميسو كلاسيك</h3><p data-ar="طبقات قهوة وماسكاربوني بكاكاو بلجيكي" data-en="Coffee and mascarpone layers with Belgian cocoa">طبقات قهوة وماسكاربوني بكاكاو بلجيكي</p><div class="price"><b data-ar="240 ج" data-en="240 EGP">240 ج</b><a href="#contact" data-ar="اطلب" data-en="Order">اطلب</a></div></div></div>
+    <div class="card rev"><div class="ph" style="background-image:url('img/u_1558961363-fa8fdf82db35.jpg')"></div><div class="bd"><h3 data-ar="كوكيز الشوكولاتة الداكنة" data-en="Dark chocolate cookies">كوكيز الشوكولاتة الداكنة</h3><p data-ar="مقرمش من برا وطري من جوا، بشوكولاتة 70%" data-en="Crispy outside, soft inside, 70% chocolate">مقرمش من برا وطري من جوا، بشوكولاتة 70%</p><div class="price"><b data-ar="130 ج" data-en="130 EGP">130 ج</b><a href="#contact" data-ar="اطلب" data-en="Order">اطلب</a></div></div></div>
+    <div class="card rev"><div class="ph" style="background-image:url('img/u_1621303837174-89787a7d4729.jpg')"></div><div class="bd"><h3 data-ar="تورتة المناسبات" data-en="Occasion cake">تورتة المناسبات</h3><p data-ar="تصميم مخصوص لأفراح وأعياد الميلاد والخطوبة" data-en="Custom design for weddings, birthdays & engagements">تصميم مخصوص لأفراح وأعياد الميلاد والخطوبة</p><div class="price"><b data-ar="من 650 ج" data-en="from 650 EGP">من 650 ج</b><a href="#contact" data-ar="اطلب" data-en="Order">اطلب</a></div></div></div>
+    <div class="card rev"><div class="ph" style="background-image:url('img/u_1488477181946-6428a0291777.jpg')"></div><div class="bd"><h3 data-ar="بانا كوتا بالفراولة" data-en="Strawberry panna cotta">بانا كوتا بالفراولة</h3><p data-ar="كريمة طازجة وفراولة موسمية في كوب أنيق" data-en="Fresh cream and seasonal strawberries in an elegant cup">كريمة طازجة وفراولة موسمية في كوب أنيق</p><div class="price"><b data-ar="85 ج" data-en="85 EGP">85 ج</b><a href="#contact" data-ar="اطلب" data-en="Order">اطلب</a></div></div></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="im rev"></div>
+  <div class="rev">
+    <h2 data-ar="حكايتنا" data-en="Our story">حكايتنا</h2>
+    <p data-ar="بدأنا سنة 1998 بمحل صغير في شارع الجمهورية بسوهاج، والنهارده بقينا اسم معروف في الحلويات الشرقية والغربية. السر؟ من غيرناش الوصفة ولا المكونات: كل صنف بيعدي على إيدين شيفات بخبرة عشرات السنين، وبنختار خاماتنا يوم بيوم." data-en="We started in 1998 as a small shop on El-Gomhoreya Street in Sohag, and today we are a known name in oriental and western sweets. The secret? We never changed the recipe or the ingredients: every item passes through chefs with decades of experience, and we pick our materials day by day.">بدأنا سنة 1998 بمحل صغير في شارع الجمهورية بسوهاج، والنهارده بقينا اسم معروف في الحلويات الشرقية والغربية. السر؟ من غيرناش الوصفة ولا المكونات: كل صنف بيعدي على إيدين شيفات بخبرة عشرات السنين، وبنختار خاماتنا يوم بيوم.</p>
+    <div class="feat">
+      <div data-ar="✓ مكونات طبيعية 100%" data-en="✓ 100% natural ingredients">✓ مكونات طبيعية 100%</div>
+      <div data-ar="✓ تحضير يومي طازة" data-en="✓ Fresh daily preparation">✓ تحضير يومي طازة</div>
+      <div data-ar="✓ توصيل في نفس اليوم" data-en="✓ Same-day delivery">✓ توصيل في نفس اليوم</div>
+      <div data-ar="✓ طلبات مناسبات مخصوصة" data-en="✓ Custom event orders">✓ طلبات مناسبات مخصوصة</div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2 class="rev" data-ar="من شغلنا" data-en="From our kitchen">من شغلنا</h2>
+  <p class="sub rev" data-ar="معرض صور توضيحية للتصميم" data-en="Illustrative photo gallery for the design">معرض صور توضيحية للتصميم</p>
+  <div class="gal rev">
+    <div style="background-image:url('img/u_1565958011703-44f9829ba187.jpg')"></div>
+    <div style="background-image:url('img/u_1587314168485-3236d6710814.jpg')"></div>
+    <div style="background-image:url('img/u_1590080874088-eec64895b423.jpg')"></div>
+    <div style="background-image:url('img/u_1551024506-0bccd828d307.jpg')"></div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <h2 class="rev" data-ar="عملاؤنا بيقولوا إيه" data-en="What our customers say">عملاؤنا بيقولوا إيه</h2>
+  <p class="sub rev"></p>
+  <div class="tst">
+    <div class="t rev"><div class="stars">★★★★★</div><p data-ar="طلبت تورتة خطوبتي منهم وكانت تحفة بالمعنى، والطعم أحلى من الشكل. التعامل راقي والالتزام بالميعاد دقيق." data-en="I ordered my engagement cake from them and it was a masterpiece, and the taste was even better than the look. Classy service and precise timing.">طلبت تورتة خطوبتي منهم وكانت تحفة بالمعنى، والطعم أحلى من الشكل. التعامل راقي والالتزام بالميعاد دقيق.</p><div class="who"><div class="av" style="background:#c98a3d">أ</div><div><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><span data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</span></div></div></div>
+    <div class="t rev"><div class="stars">★★★★★</div><p data-ar="الكنافة عندهم من أفضل ما ذقت، والتوصيل وصل في نفس اليوم سخنة. بقيت عميلة دائمة من سنة." data-en="Their kunafa is among the best I have tasted, and delivery arrived hot the same day. I have been a regular for a year.">الكنافة عندهم من أفضل ما ذقت، والتوصيل وصل في نفس اليوم سخنة. بقيت عميلة دائمة من سنة.</p><div class="who"><div class="av" style="background:#8fb573">م</div><div><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><span data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</span></div></div></div>
+    <div class="t rev"><div class="stars">★★★★★</div><p data-ar="جهزوا لي ضيافة فرح كاملة لـ 300 فرد، كل حاجة كانت مرتبة وفي الميعاد. شكرًا ليكم." data-en="They catered a full wedding for 300 guests, everything was organized and on time. Thank you.">جهزوا لي ضيافة فرح كاملة لـ 300 فرد، كل حاجة كانت مرتبة وفي الميعاد. شكرًا ليكم.</p><div class="who"><div class="av" style="background:#b56576">ح</div><div><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><span data-ar="نموذج توضيحي" data-en="Placeholder">نموذج توضيحي</span></div></div></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="rev" data-ar="أسئلة شائعة" data-en="Frequently asked">أسئلة شائعة</h2>
+  <p class="sub rev"></p>
+  <div class="faq rev">
+    <div class="q"><button><span data-ar="التوصيل بياخد قد إيه؟" data-en="How long does delivery take?">التوصيل بياخد قد إيه؟</span><span class="ic">+</span></button><div class="a" data-ar="داخل سوهاج من ساعة لـ 3 ساعات، والطلبات الكبيرة والتورتات بنحدد لها ميعاد مسبق." data-en="Inside Sohag 1-3 hours; large orders and cakes get a scheduled slot.">داخل سوهاج من ساعة لـ 3 ساعات، والطلبات الكبيرة والتورتات بنحدد لها ميعاد مسبق.</div></div>
+    <div class="q"><button><span data-ar="ممكن أطلب تورتة بتصميم معين؟" data-en="Can I order a custom cake design?">ممكن أطلب تورتة بتصميم معين؟</span><span class="ic">+</span></button><div class="a" data-ar="أكيد. ابعتلنا الصورة أو الفكرة على واتساب قبلها بـ 48 ساعة وهننفذها زي ما هي أو أحلى." data-en="Sure. Send us the photo or idea on WhatsApp 48 hours ahead and we will make it as is or better.">أكيد. ابعتلنا الصورة أو الفكرة على واتساب قبلها بـ 48 ساعة وهننفذها زي ما هي أو أحلى.</div></div>
+    <div class="q"><button><span data-ar="في خيارات بدون سكر؟" data-en="Do you have sugar-free options?">في خيارات بدون سكر؟</span><span class="ic">+</span></button><div class="a" data-ar="عندنا تشكيلة دايت بسكر بديل ومحليات طبيعية، اطلب كتالوج الدايت على واتساب." data-en="We have a diet range with sugar substitutes and natural sweeteners; ask for the diet catalog on WhatsApp.">عندنا تشكيلة دايت بسكر بديل ومحليات طبيعية، اطلب كتالوج الدايت على واتساب.</div></div>
+    <div class="q"><button><span data-ar="بتعملوا ضيافة للمناسبات الكبيرة؟" data-en="Do you cater large events?">بتعملوا ضيافة للمناسبات الكبيرة؟</span><span class="ic">+</span></button><div class="a" data-ar="بنعمل ضيافة أفراح وخطوبة ومؤتمرات لحد 500 فرد، بحجز مسبق بأسبوع على الأقل." data-en="We cater weddings, engagements and conferences up to 500 guests, booked at least a week ahead.">بنعمل ضيافة أفراح وخطوبة ومؤتمرات لحد 500 فرد، بحجز مسبق بأسبوع على الأقل.</div></div>
+  </div>
+</section>
+
+<div class="band rev" id="contact">
+  <h2 data-ar="جاهز تطلب؟" data-en="Ready to order?">جاهز تطلب؟</h2>
+  <p data-ar="كلمنا واتساب وهنرد عليك في دقايق — يوميًا من 9 صباحًا لـ 12 بالليل" data-en="Message us on WhatsApp and we reply within minutes - daily 9 AM to midnight">كلمنا واتساب وهنرد عليك في دقايق — يوميًا من 9 صباحًا لـ 12 بالليل</p>
+  <a class="wa" href="#"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-3 3.8c-.2 0-.5.1-.7.3-.6.6-1 1.5-.7 2.6.4 1.3 1.6 3.1 3.3 4.4 1.9 1.5 3.3 1.7 4.1 1.6.7 0 1.5-.5 1.8-1.2.2-.4.2-1 0-1.2l-1.7-.8c-.3-.1-.6-.1-.8.2l-.5.6c-.2.2-.4.3-.7.1-.9-.4-1.9-1.1-2.6-2.1-.2-.3-.2-.5 0-.7l.6-.6c.2-.2.2-.5.1-.8l-.7-1.8c-.1-.4-.4-.6-.7-.6z"/></svg><span data-ar="اطلب من واتساب" data-en="Order on WhatsApp">اطلب من واتساب</span></a>
+</div>
+
+<footer>
+  <div class="logo">حلواني <span>البركة</span></div>
+  <nav>
+    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#menu" data-ar="التشكيلة" data-en="Menu">التشكيلة</a>
+    <a href="#about" data-ar="حكايتنا" data-en="Our story">حكايتنا</a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+  </nav>
+  <div data-ar="سوهاج - شارع الجمهورية | © 2026 حلواني البركة — موقع تجريبي كنموذج عمل" data-en="Sohag - El-Gomhoreya St | © 2026 Al-Baraka Sweets - demo showcase site">سوهاج - شارع الجمهورية | © 2026 حلواني البركة — موقع تجريبي كنموذج عمل</div>
+</footer>
+
+<script>
+let ar = !location.search.includes('en');
+function applyLang(){
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  document.querySelector('button.lang').textContent = ar?'English':'عربي';
+  document.querySelectorAll('[data-ar]').forEach(el=>{ el.textContent = ar?el.dataset.ar:el.dataset.en; });
+}
+function toggleLang(){ ar=!ar; applyLang(); }
+applyLang();
+// scroll reveal
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+// counters
+const cio = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  const t=+e.target.dataset.n; let s=0; const st=performance.now();
+  (function f(now){ const p=Math.min((now-st)/1600,1); e.target.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString(ar?'ar-EG':'en-US'); if(p<1) requestAnimationFrame(f); })(st);
+}),{threshold:.6});
+document.querySelectorAll('.stat b').forEach(el=>cio.observe(el));
+// faq
+document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+</script>
+</body>
+</html>
