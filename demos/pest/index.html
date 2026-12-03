@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بست شيلد | Pest Shield — مكافحة حشرات وتعقيم</title>
+<style>
+:root{--deep:#0f3d2e;--teal:#0d9488;--mint:#d9f2e5;--amber:#f5a623;--bg:#f5faf7;--ink:#12312a;--mut:#5f7a70;--wa:#22b358}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden}
+.bar{background:var(--deep);color:var(--mint);text-align:center;font-size:13px;padding:8px}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(245,250,247,.88);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(15,61,46,.08)}
+.logo{font-size:25px;font-weight:800;color:var(--deep);display:flex;align-items:center;gap:9px}
+.logo svg{width:32px;height:32px}
+.logo span{color:var(--teal)}
+nav a{color:var(--ink);text-decoration:none;margin:0 13px;font-size:15px;font-weight:600;transition:.25s}
+nav a:hover{color:var(--teal)}
+.lang{background:var(--deep);color:#fff;border:0;padding:9px 20px;border-radius:24px;cursor:pointer;font-weight:700;font-size:14px;transition:.25s}
+.lang:hover{background:var(--teal)}
+.hero{min-height:90vh;display:flex;align-items:center;background:radial-gradient(900px 500px at 80% 10%,rgba(13,148,136,.28),transparent 60%),linear-gradient(120deg,#0f3d2e 45%,#0d9488);color:#fff;padding:0 8%}
+.hero .inner{max-width:660px;animation:up .9s ease both}
+.hero .kicker{letter-spacing:4px;font-size:14px;color:#9be7c4;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:54px;line-height:1.3;margin-bottom:18px}
+.hero p{font-size:19px;line-height:1.9;opacity:.93;margin-bottom:30px}
+.cta{display:inline-block;background:var(--amber);color:#2b1c05;padding:16px 38px;border-radius:32px;text-decoration:none;font-weight:800;font-size:17px;margin-inline-end:14px;transition:.3s;box-shadow:0 10px 30px rgba(245,166,35,.4)}
+.cta:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(245,166,35,.5)}
+.ghost{display:inline-block;border:2px solid rgba(255,255,255,.6);color:#fff;padding:14px 34px;border-radius:32px;text-decoration:none;font-weight:700;transition:.3s}
+.ghost:hover{background:#fff;color:var(--deep)}
+.rating{margin-top:26px;font-size:15px;color:#cdeede}
+.demo-banner{background:var(--amber);color:#2b1c05;text-align:center;font-weight:800;font-size:14.5px;padding:9px 14px;letter-spacing:.2px}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.marquee{background:var(--deep);color:#9be7c4;overflow:hidden;white-space:nowrap;padding:13px 0;font-size:17px;font-weight:700}
+.marquee div{display:inline-block;animation:mq 24s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+[dir="ltr"] .marquee div{animation-name:mqr}
+@keyframes mqr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:84px 7%}
+h2{font-size:37px;color:var(--deep);text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--mut);margin-bottom:50px;font-size:17px}
+.rev{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+.rev.on{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;text-align:center}
+.stat b{font-size:44px;color:var(--teal);display:block}
+.stat span{color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:26px}
+.card{background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 8px 30px rgba(15,61,46,.08);transition:.35s;border:1px solid #e6f2ec}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 44px rgba(15,61,46,.15);border-color:var(--teal)}
+.card .ic{width:58px;height:58px;border-radius:16px;background:var(--mint);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .ic svg{width:30px;height:30px}
+.card h3{color:var(--deep);font-size:19px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:14px;line-height:1.8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;counter-reset:s}
+.step{background:#fff;border-radius:18px;padding:28px 22px;text-align:center;box-shadow:0 8px 26px rgba(15,61,46,.07);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;inset-inline-start:calc(50% - 18px);width:36px;height:36px;border-radius:50%;background:var(--amber);color:#2b1c05;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+.step h3{color:var(--deep);margin:10px 0 8px;font-size:18px}
+.step p{color:var(--mut);font-size:14px;line-height:1.8}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;align-items:stretch}
+.plan{background:#fff;border-radius:22px;padding:34px 28px;box-shadow:0 10px 34px rgba(15,61,46,.09);border:2px solid transparent;transition:.3s;display:flex;flex-direction:column}
+.plan:hover{border-color:var(--teal);transform:translateY(-6px)}
+.plan.hot{border-color:var(--amber);position:relative}
+.plan.hot::after{content:attr(data-hot);position:absolute;top:-14px;inset-inline-start:calc(50% - 60px);background:var(--amber);color:#2b1c05;font-weight:800;font-size:13px;padding:6px 18px;border-radius:16px}
+.plan h3{color:var(--deep);font-size:20px;margin-bottom:6px}
+.plan .pr{font-size:40px;font-weight:800;color:var(--teal);margin:12px 0 4px}
+.plan .pr small{font-size:15px;color:var(--mut);font-weight:600}
+.plan ul{list-style:none;margin:18px 0 26px;flex:1}
+.plan li{padding:8px 0;color:var(--mut);font-size:14.5px;border-bottom:1px dashed #e2efe8}
+.plan li::before{content:"✓";color:var(--teal);font-weight:800;margin-inline-end:9px}
+.plan a{display:block;text-align:center;background:var(--deep);color:#fff;padding:14px;border-radius:26px;text-decoration:none;font-weight:800;transition:.3s}
+.plan a:hover{background:var(--teal)}
+.testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.t{background:#fff;border-radius:20px;padding:28px;box-shadow:0 8px 28px rgba(15,61,46,.08)}
+.t .stars{color:var(--amber);font-size:18px;margin-bottom:12px}
+.t p{color:#41584f;line-height:1.9;font-size:15px;margin-bottom:16px}
+.t b{color:var(--deep);font-size:15px}
+.t small{display:block;color:var(--mut)}
+.faq{max-width:820px;margin:0 auto}
+details{background:#fff;border-radius:16px;margin-bottom:14px;box-shadow:0 6px 22px rgba(15,61,46,.07);overflow:hidden}
+summary{padding:20px 24px;font-weight:700;color:var(--deep);cursor:pointer;font-size:16.5px;list-style:none}
+summary::after{content:"+";float:inline-end;color:var(--teal);font-size:22px;font-weight:800}
+details[open] summary::after{content:"−"}
+details p{padding:0 24px 20px;color:var(--mut);line-height:1.9;font-size:15px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:linear-gradient(120deg,#0f3d2e,#0d9488);border-radius:28px;padding:56px 6%;color:#fff;margin:0 7% 84px}
+.contact h2{color:#fff;text-align:start}
+.contact p{opacity:.92;line-height:1.9;margin:14px 0 22px}
+.cinfo div{margin:12px 0;font-size:16px;display:flex;gap:12px;align-items:center}
+form{background:#fff;border-radius:20px;padding:30px;display:grid;gap:14px}
+form input,form select,form textarea{padding:14px 16px;border:1.5px solid #d9e9e0;border-radius:12px;font-size:15px;font-family:inherit;color:var(--ink)}
+form input:focus,form select:focus,form textarea:focus{outline:0;border-color:var(--teal)}
+form button{background:var(--amber);color:#2b1c05;border:0;padding:15px;border-radius:26px;font-weight:800;font-size:16px;cursor:pointer;transition:.3s}
+form button:hover{filter:brightness(1.07)}
+footer{background:var(--deep);color:#bfe3d4;padding:34px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:14.5px}
+.wa{position:fixed;bottom:26px;inset-inline-end:26px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(34,179,88,.45);z-index:60;transition:.3s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:32px;height:32px;fill:#fff}
+@media(max-width:860px){nav{display:none}.hero h1{font-size:36px}.contact{grid-template-columns:1fr;padding:40px 7%}h2{font-size:29px}.hero{min-height:78vh}}
+</style>
+</head>
+<body>
+<div class="demo-banner" data-ar="تصميم تجريبي لعرض جودة العمل — ليس شركة حقيقية ولا بيانات حقيقية" data-en="Demo concept to showcase work quality — not a real business, no real data">تصميم تجريبي لعرض جودة العمل — ليس شركة حقيقية ولا بيانات حقيقية</div>
+<div class="bar" data-ar="زيارة المعاينة الأولى مجانية داخل المدينة — احجز اليوم" data-en="First inspection visit is free within the city — book today">زيارة المعاينة الأولى مجانية داخل المدينة — احجز اليوم</div>
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3.5v5.2c0 5-3.4 9.6-8 11.3-4.6-1.7-8-6.3-8-11.3V5.5L12 2z" fill="#0d9488"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div data-ar="بست <span>شيلد</span>" data-en="Pest <span>Shield</span>">بست <span>شيلد</span></div></div>
+  <nav>
+    <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+    <a href="#how" data-ar="كيف نعمل" data-en="How we work">كيف نعمل</a>
+    <a href="#plans" data-ar="الباقات" data-en="Plans">الباقات</a>
+    <a href="#faq" data-ar="الأسئلة" data-en="FAQ">الأسئلة</a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+  </nav>
+  <button class="lang" onclick="toggleLang()">English</button>
+</header>
+
+<section class="hero" style="padding-top:70px;padding-bottom:70px">
+  <div class="inner">
+    <div class="kicker" data-ar="مكافحة حشرات • قوارض • تعقيم" data-en="Pest control • Rodents • Sanitization">مكافحة حشرات • قوارض • تعقيم</div>
+    <h1 data-ar="بيتك نظيف وآمن، بلا حشرات ولا قلق" data-en="A clean, safe home. No pests, no worries.">بيتك نظيف وآمن، بلا حشرات ولا قلق</h1>
+    <p data-ar="فريق متخصص يقضي على الحشرات والقوارض بمواد آمنة على الأطفال والحيوانات الأليفة، مع ضمان كتابي يصل إلى 6 أشهر وزيارات متابعة مجانية." data-en="A professional team that eliminates insects and rodents using child- and pet-safe products, with a written guarantee of up to 6 months and free follow-up visits.">فريق متخصص يقضي على الحشرات والقوارض بمواد آمنة على الأطفال والحيوانات الأليفة، مع ضمان كتابي يصل إلى 6 أشهر وزيارات متابعة مجانية.</p>
+    <a class="cta" href="#contact" data-ar="احجز معاينة مجانية" data-en="Book a free inspection">احجز معاينة مجانية</a>
+    <a class="ghost" href="#services" data-ar="تصفح الخدمات" data-en="Browse services">تصفح الخدمات</a>
+    <div class="rating" data-ar="★★★★★ تقييم تجريبي لغرض عرض التصميم" data-en="★★★★★ Sample rating for design illustration">★★★★★ تقييم تجريبي لغرض عرض التصميم</div>
+  </div>
+</section>
+
+<div class="marquee"><div>
+<span data-ar="مكافحة الصراصير ✦ القضاء على بق الفراش ✦ مكافحة النمل الأبيض ✦ إبادة القوارض ✦ تعقيم وتطهير ✦ ضمان حتى 6 أشهر ✦ مواد آمنة ✦ " data-en="Cockroach control ✦ Bed bug removal ✦ Termite treatment ✦ Rodent extermination ✦ Sanitization ✦ Up to 6-month guarantee ✦ Safe products ✦ ">مكافحة الصراصير ✦ القضاء على بق الفراش ✦ مكافحة النمل الأبيض ✦ إبادة القوارض ✦ تعقيم وتطهير ✦ ضمان حتى 6 أشهر ✦ مواد آمنة ✦ </span>
+<span data-ar="مكافحة الصراصير ✦ القضاء على بق الفراش ✦ مكافحة النمل الأبيض ✦ إبادة القوارض ✦ تعقيم وتطهير ✦ ضمان حتى 6 أشهر ✦ مواد آمنة ✦ " data-en="Cockroach control ✦ Bed bug removal ✦ Termite treatment ✦ Rodent extermination ✦ Sanitization ✦ Up to 6-month guarantee ✦ Safe products ✦ ">مكافحة الصراصير ✦ القضاء على بق الفراش ✦ مكافحة النمل الأبيض ✦ إبادة القوارض ✦ تعقيم وتطهير ✦ ضمان حتى 6 أشهر ✦ مواد آمنة ✦ </span>
+</div></div>
+
+<section class="rev">
+  <div class="stats">
+    <div class="stat"><b>+2400</b><span data-ar="منزل تمت معالجته" data-en="Homes treated">منزل تمت معالجته</span></div>
+    <div class="stat"><b>98%</b><span data-ar="نسبة القضاء من أول زيارة" data-en="First-visit elimination rate">نسبة القضاء من أول زيارة</span></div>
+    <div class="stat"><b>6</b><span data-ar="أشهر ضمان كتابي" data-en="Months written guarantee">أشهر ضمان كتابي</span></div>
+    <div class="stat"><b>24/7</b><span data-ar="خدمة طوارئ" data-en="Emergency service">خدمة طوارئ</span></div>
+  </div>
+  <p class="sub" style="text-align:center;margin-top:18px" data-ar="أرقام تجريبية لغرض عرض التصميم فقط" data-en="Sample figures for design illustration only">أرقام تجريبية لغرض عرض التصميم فقط</p>
+</section>
+
+<section id="services" class="rev">
+  <h2 data-ar="خدماتنا" data-en="Our services">خدماتنا</h2>
+  <p class="sub" data-ar="حلول متكاملة لكل أنواع الآفات، للمنازل والشركات والمطاعم" data-en="Complete solutions for every pest, for homes, offices and restaurants">حلول متكاملة لكل أنواع الآفات، للمنازل والشركات والمطاعم</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="1.8"><ellipse cx="12" cy="13" rx="5" ry="6"/><path d="M12 7V4M8 5l2 2.5M16 5l-2 2.5M5 13H2M22 13h-3M6 18l-2.5 2M18 18l2.5 2" stroke-linecap="round"/></svg></div><h3 data-ar="مكافحة الصراصير" data-en="Cockroach control">مكافحة الصراصير</h3><p data-ar="جل وطعوم احترافية تصل إلى أماكن الاختباء وتقضي على المستعمرة من جذورها خلال أيام." data-en="Professional gels and baits that reach hiding spots and wipe out the colony within days.">جل وطعوم احترافية تصل إلى أماكن الاختباء وتقضي على المستعمرة من جذورها خلال أيام.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="1.8"><path d="M4 17c0-4 3-7 8-7s8 3 8 7" stroke-linecap="round"/><path d="M9 10c0-2 1.3-3 3-3s3 1 3 3" stroke-linecap="round"/><circle cx="9.5" cy="14.5" r=".8" fill="#0f3d2e"/><circle cx="14.5" cy="14.5" r=".8" fill="#0f3d2e"/><path d="M12 16v1.5M3 20h18" stroke-linecap="round"/></svg></div><h3 data-ar="القضاء على بق الفراش" data-en="Bed bug removal">القضاء على بق الفراش</h3><p data-ar="معالجة حرارية ورش دقيق للمراتب والأثاث، مع زيارة متابعة بعد أسبوعين للتأكد من القضاء التام." data-en="Heat treatment and precise spraying for mattresses and furniture, plus a follow-up visit after two weeks.">معالجة حرارية ورش دقيق للمراتب والأثاث، مع زيارة متابعة بعد أسبوعين للتأكد من القضاء التام.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="1.8"><path d="M4 20l5-5M20 4l-5 5M9 15l-1-4 4 1M15 9l1 4-4-1" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2"/></svg></div><h3 data-ar="مكافحة النمل الأبيض" data-en="Termite treatment">مكافحة النمل الأبيض</h3><p data-ar="حقن أرضي وحواجز وقائية تحمي أساسات المبنى والأخشاب، مع فحص دوري طوال فترة الضمان." data-en="Soil injection and protective barriers that guard foundations and wood, with periodic inspections.">حقن أرضي وحواجز وقائية تحمي أساسات المبنى والأخشاب، مع فحص دوري طوال فترة الضمان.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="1.8"><path d="M6 15c0-3.5 2.5-6 6-6 2 0 3.5 1 4.5 2.5L20 10v8l-3.5-1.5c-1 1.5-2.5 2.5-4.5 2.5-3.5 0-6-2-6-4z" stroke-linejoin="round"/><circle cx="9.5" cy="14" r=".8" fill="#0f3d2e"/><path d="M4 6l2 2M20 20l-2-2" stroke-linecap="round"/></svg></div><h3 data-ar="إبادة القوارض" data-en="Rodent extermination">إبادة القوارض</h3><p data-ar="مصائد ومحطات طُعم آمنة ومغلقة، وسد نقاط الدخول لمنع عودة الفئران والجرذان نهائيًا." data-en="Safe sealed bait stations and traps, plus sealing entry points to keep rats and mice out for good.">مصائد ومحطات طُعم آمنة ومغلقة، وسد نقاط الدخول لمنع عودة الفئران والجرذان نهائيًا.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="1.8"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 11-12 0c0-3.5 3-6 6-10z" stroke-linejoin="round"/><path d="M9.5 13.5c0 1.5 1 2.5 2.5 2.5" stroke-linecap="round"/></svg></div><h3 data-ar="تعقيم وتطهير" data-en="Sanitization &amp; disinfection">تعقيم وتطهير</h3><p data-ar="رش ضبابي بمواد معتمدة يقضي على الفيروسات والبكتيريا في المنازل والمكاتب والمدارس." data-en="Certified fogging that eliminates viruses and bacteria in homes, offices and schools.">رش ضبابي بمواد معتمدة يقضي على الفيروسات والبكتيريا في المنازل والمكاتب والمدارس.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3d2e" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8" stroke-linecap="round"/></svg></div><h3 data-ar="عقود وقائية للشركات" data-en="Preventive contracts">عقود وقائية للشركات</h3><p data-ar="زيارات شهرية مجدولة للمطاعم والمستودعات والمنشآت الغذائية مع تقارير توثق كل زيارة." data-en="Scheduled monthly visits for restaurants, warehouses and food facilities with documented reports.">زيارات شهرية مجدولة للمطاعم والمستودعات والمنشآت الغذائية مع تقارير توثق كل زيارة.</p></div>
+  </div>
+</section>
+
+<section id="how" class="rev" style="background:#eaf6ef">
+  <h2 data-ar="كيف نعمل" data-en="How we work">كيف نعمل</h2>
+  <p class="sub" data-ar="أربع خطوات واضحة من الاتصال حتى الضمان" data-en="Four clear steps from call to guarantee">أربع خطوات واضحة من الاتصال حتى الضمان</p>
+  <div class="steps">
+    <div class="step"><h3 data-ar="معاينة مجانية" data-en="Free inspection">معاينة مجانية</h3><p data-ar="نفحص المكان ونحدد نوع الآفة ودرجة الإصابة ونقدم عرض سعر ثابت." data-en="We inspect the site, identify the pest and severity, and give a fixed quote.">نفحص المكان ونحدد نوع الآفة ودرجة الإصابة ونقدم عرض سعر ثابت.</p></div>
+    <div class="step"><h3 data-ar="خطة معالجة" data-en="Treatment plan">خطة معالجة</h3><p data-ar="نختار المواد والأسلوب الأنسب لحالتك، ونتفق على موعد يناسبك." data-en="We pick the right products and method for your case and schedule a convenient visit.">نختار المواد والأسلوب الأنسب لحالتك، ونتفق على موعد يناسبك.</p></div>
+    <div class="step"><h3 data-ar="التنفيذ" data-en="Treatment">التنفيذ</h3><p data-ar="فريق متخصص ينفذ المعالجة بمواد آمنة، وغالبًا دون الحاجة لمغادرة المنزل." data-en="A professional team treats your place with safe products, usually without leaving home.">فريق متخصص ينفذ المعالجة بمواد آمنة، وغالبًا دون الحاجة لمغادرة المنزل.</p></div>
+    <div class="step"><h3 data-ar="متابعة وضمان" data-en="Follow-up &amp; guarantee">متابعة وضمان</h3><p data-ar="زيارة متابعة مجانية وضمان كتابي؛ لو عادت الآفة نعالجها مجانًا." data-en="A free follow-up visit and a written guarantee; if pests return, we re-treat for free.">زيارة متابعة مجانية وضمان كتابي؛ لو عادت الآفة نعالجها مجانًا.</p></div>
+  </div>
+</section>
+
+<section id="plans" class="rev">
+  <h2 data-ar="باقات الأسعار" data-en="Pricing plans">باقات الأسعار</h2>
+  <p class="sub" data-ar="أسعار ثابتة بلا مفاجآت — المعاينة الأولى مجانية" data-en="Fixed prices, no surprises — first inspection is free">أسعار ثابتة بلا مفاجآت — المعاينة الأولى مجانية</p>
+  <div class="plans">
+    <div class="plan"><h3 data-ar="زيارة واحدة" data-en="One-time visit">زيارة واحدة</h3><div class="pr">$49 <small data-ar="/ زيارة" data-en="/ visit">/ زيارة</small></div><ul><li data-ar="معالجة نوع آفة واحد" data-en="Treatment for one pest type">معالجة نوع آفة واحد</li><li data-ar="شقة حتى غرفتين" data-en="Apartment up to 2 rooms">شقة حتى غرفتين</li><li data-ar="ضمان شهر واحد" data-en="1-month guarantee">ضمان شهر واحد</li><li data-ar="تقرير مبسط بعد الزيارة" data-en="Simple visit report">تقرير مبسط بعد الزيارة</li></ul><a href="#contact" data-ar="اطلبها الآن" data-en="Book now">اطلبها الآن</a></div>
+    <div class="plan hot" data-hot="الأكثر طلبًا" data-hot-en="Most popular" ><h3 data-ar="حماية شاملة" data-en="Full protection">حماية شاملة</h3><div class="pr">$99 <small data-ar="/ زيارتان" data-en="/ 2 visits">/ زيارتان</small></div><ul><li data-ar="كل أنواع الحشرات الزاحفة" data-en="All crawling insects">كل أنواع الحشرات الزاحفة</li><li data-ar="منازل حتى 5 غرف" data-en="Homes up to 5 rooms">منازل حتى 5 غرف</li><li data-ar="ضمان 6 أشهر" data-en="6-month guarantee">ضمان 6 أشهر</li><li data-ar="زيارة متابعة مجانية" data-en="Free follow-up visit">زيارة متابعة مجانية</li><li data-ar="سد نقاط دخول القوارض" data-en="Rodent entry-point sealing">سد نقاط دخول القوارض</li></ul><a href="#contact" data-ar="اطلبها الآن" data-en="Book now">اطلبها الآن</a></div>
+    <div class="plan"><h3 data-ar="عقد شركات" data-en="Business contract">عقد شركات</h3><div class="pr">$29 <small data-ar="/ شهريًا" data-en="/ monthly">/ شهريًا</small></div><ul><li data-ar="زيارة وقائية شهرية" data-en="Monthly preventive visit">زيارة وقائية شهرية</li><li data-ar="مطاعم ومستودعات ومكاتب" data-en="Restaurants, warehouses, offices">مطاعم ومستودعات ومكاتب</li><li data-ar="تقارير موثقة لكل زيارة" data-en="Documented visit reports">تقارير موثقة لكل زيارة</li><li data-ar="استجابة طوارئ خلال 24 ساعة" data-en="24h emergency response">استجابة طوارئ خلال 24 ساعة</li></ul><a href="#contact" data-ar="اطلب عرض سعر" data-en="Get a quote">اطلب عرض سعر</a></div>
+  </div>
+</section>
+
+<section class="rev" style="background:#eaf6ef">
+  <h2 data-ar="ماذا يقول عملاؤنا" data-en="What our customers say">ماذا يقول عملاؤنا</h2>
+  <p class="sub" data-ar="نماذج تقييمات توضيحية — ليست آراء عملاء حقيقيين" data-en="Sample placeholder testimonials — not real customer reviews">نماذج تقييمات توضيحية — ليست آراء عملاء حقيقيين</p>
+  <div class="testi">
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«عانينا من الصراصير شهورًا، وبعد زيارة واحدة اختفت تمامًا. الفريق محترم والمواد فعلًا بدون رائحة.»" data-en="“We struggled with cockroaches for months. After one visit they were gone. Respectful team and truly odorless products.”">«عانينا من الصراصير شهورًا، وبعد زيارة واحدة اختفت تمامًا. الفريق محترم والمواد فعلًا بدون رائحة.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="منزل عائلي" data-en="Family home">منزل عائلي</small></div>
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«عقدنا السنوي معهم وفر علينا مشاكل التفتيش الصحي. التقارير بعد كل زيارة مرتبة وواضحة.»" data-en="“Our yearly contract saved us from health-inspection trouble. Reports after every visit are clear and organized.”">«عقدنا السنوي معهم وفر علينا مشاكل التفتيش الصحي. التقارير بعد كل زيارة مرتبة وواضحة.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="عقد شركات" data-en="Business contract">عقد شركات</small></div>
+    <div class="t"><div class="stars">★★★★★</div><p data-ar="«بق الفراش كان كابوسًا. المعالجة الحرارية أنهته من أول مرة، والمتابعة بعد أسبوعين أكدت كل شيء.»" data-en="“Bed bugs were a nightmare. The heat treatment ended them the first time, and the two-week follow-up confirmed it.”">«بق الفراش كان كابوسًا. المعالجة الحرارية أنهته من أول مرة، والمتابعة بعد أسبوعين أكدت كل شيء.»</p><b data-ar="تقييم تجريبي" data-en="Sample testimonial">تقييم تجريبي</b><small data-ar="شقة سكنية" data-en="Apartment">شقة سكنية</small></div>
+  </div>
+</section>
+
+<section id="faq" class="rev">
+  <h2 data-ar="أسئلة شائعة" data-en="Common questions">أسئلة شائعة</h2>
+  <p class="sub" data-ar="كل ما تريد معرفته قبل الحجز" data-en="Everything you want to know before booking">كل ما تريد معرفته قبل الحجز</p>
+  <div class="faq">
+    <details><summary data-ar="هل المواد آمنة على الأطفال والحيوانات الأليفة؟" data-en="Are the products safe for children and pets?">هل المواد آمنة على الأطفال والحيوانات الأليفة؟</summary><p data-ar="نعم، نستخدم مواد آمنة منخفضة السمية، ونخبرك بأي احتياطات لازمة قبل البدء. في أغلب الحالات لا حاجة لمغادرة المنزل." data-en="Yes, we use safe low-toxicity products and tell you any needed precautions first. In most cases you don't need to leave home.">نعم، نستخدم مواد آمنة منخفضة السمية، ونخبرك بأي احتياطات لازمة قبل البدء. في أغلب الحالات لا حاجة لمغادرة المنزل.</p></details>
+    <details><summary data-ar="كم تستغرق الزيارة؟" data-en="How long does a visit take?">كم تستغرق الزيارة؟</summary><p data-ar="من 45 دقيقة إلى ساعتين حسب مساحة المكان ودرجة الإصابة، ونلتزم بالموعد المتفق عليه." data-en="Between 45 minutes and two hours depending on the area and severity, and we always arrive on time.">من 45 دقيقة إلى ساعتين حسب مساحة المكان ودرجة الإصابة، ونلتزم بالموعد المتفق عليه.</p></details>
+    <details><summary data-ar="ماذا لو عادت الحشرات خلال فترة الضمان؟" data-en="What if pests return during the guarantee?">ماذا لو عادت الحشرات خلال فترة الضمان؟</summary><p data-ar="نعود ونعالج المكان مجانًا بالكامل، هذا التزام مكتوب في الضمان الذي تستلمه بعد الزيارة." data-en="We come back and re-treat the place completely free — it's a written commitment in your guarantee.">نعود ونعالج المكان مجانًا بالكامل، هذا التزام مكتوب في الضمان الذي تستلمه بعد الزيارة.</p></details>
+    <details><summary data-ar="هل تقدمون خدمة طوارئ؟" data-en="Do you offer emergency service?">هل تقدمون خدمة طوارئ؟</summary><p data-ar="نعم، فريق الطوارئ متاح 24/7 ويصل خلال ساعات داخل المدينة، برسوم إضافية بسيطة توضح قبل الحجز." data-en="Yes, our emergency team is available 24/7 and arrives within hours in the city, for a small fee shown before booking.">نعم، فريق الطوارئ متاح 24/7 ويصل خلال ساعات داخل المدينة، برسوم إضافية بسيطة توضح قبل الحجز.</p></details>
+  </div>
+</section>
+
+<div id="contact" class="contact rev">
+  <div class="cinfo">
+    <h2 data-ar="احجز معاينتك المجانية" data-en="Book your free inspection">احجز معاينتك المجانية</h2>
+    <p data-ar="اترك بياناتك وسيتصل بك فريقنا خلال ساعة عمل واحدة، أو راسلنا مباشرة على واتساب." data-en="Leave your details and our team will call you within one working hour, or message us directly on WhatsApp.">اترك بياناتك وسيتصل بك فريقنا خلال ساعة عمل واحدة، أو راسلنا مباشرة على واتساب.</p>
+    <div>📞 <span dir="ltr">+20 100 234 5678</span></div>
+    <div>✉️ <span dir="ltr">book@pestshield.example</span></div>
+    <div data-ar="🕐 السبت – الخميس، 9 صباحًا – 10 مساءً" data-en="🕐 Sat – Thu, 9 AM – 10 PM">🕐 السبت – الخميس، 9 صباحًا – 10 مساءً</div>
+  </div>
+  <form onsubmit="event.preventDefault();this.innerHTML='<b style=&quot;color:#0f3d2e;font-size:18px;text-align:center;padding:30px 0&quot;>✅ تم استلام طلبك، سنتصل بك قريبًا</b>'">
+    <input required data-ar-placeholder="الاسم الكامل" data-en-placeholder="Full name" placeholder="الاسم الكامل">
+    <input required type="tel" dir="ltr" data-ar-placeholder="رقم الجوال" data-en-placeholder="Phone number" placeholder="رقم الجوال">
+    <select required id="ptype">
+      <option value="" data-ar="نوع المشكلة" data-en="Problem type">نوع المشكلة</option>
+      <option data-ar="صراصير" data-en="Cockroaches">صراصير</option>
+      <option data-ar="بق الفراش" data-en="Bed bugs">بق الفراش</option>
+      <option data-ar="نمل أبيض" data-en="Termites">نمل أبيض</option>
+      <option data-ar="قوارض" data-en="Rodents">قوارض</option>
+      <option data-ar="تعقيم" data-en="Sanitization">تعقيم</option>
+      <option data-ar="أخرى" data-en="Other">أخرى</option>
+    </select>
+    <textarea rows="3" data-ar-placeholder="تفاصيل إضافية (اختياري)" data-en-placeholder="Extra details (optional)" placeholder="تفاصيل إضافية (اختياري)"></textarea>
+    <button data-ar="إرسال الطلب" data-en="Send request">إرسال الطلب</button>
+  </form>
+</div>
+
+<footer>
+  <div><b style="color:#fff" data-ar="بست شيلد" data-en="Pest Shield">بست شيلد</b> © 2026 — <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></div>
+  <div data-ar="تصميم تجريبي — جميع الأسماء والأرقام والتقييمات لغرض العرض فقط" data-en="Demo concept — all names, figures and reviews are illustrative only">تصميم تجريبي — جميع الأسماء والأرقام والتقييمات لغرض العرض فقط</div>
+</footer>
+
+<a class="wa" href="https://wa.me/201002345678" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.3 7L4.5 28l6.2-1.7c1.9 1 3.5 1.4 5.3 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm5.9 16.9c-.3.8-1.5 1.5-2.4 1.6-.6.1-1.4.2-4.2-.9-3.5-1.5-5.8-5-6-5.3-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.8 1.1 2.6 1.2 2.8.1.2.2.4 0 .7-.4.8-.9 1-.6 1.4.8 1.4 1.8 2.4 3.2 3.1.3.2.5.1.7-.1l1-1.2c.2-.3.5-.2.8-.1l2.6 1.2c.3.2.5.3.6.4.1.2.1.7-.2 1.7z"/></svg></a>
+
+<script>
+let ar = true;
+function toggleLang(){
+  ar = !ar;
+  document.documentElement.lang = ar ? 'ar' : 'en';
+  document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelector('.lang').textContent = ar ? 'English' : 'العربية';
+  document.querySelectorAll('[data-ar]').forEach(e=>{ e.innerHTML = ar ? e.dataset.ar : e.dataset.en; });
+  document.querySelectorAll('[data-ar-placeholder]').forEach(e=>{ e.placeholder = ar ? e.dataset.arPlaceholder : e.dataset.enPlaceholder; });
+  document.querySelectorAll('[data-hot-en]').forEach(e=>{ e.dataset.hot = ar ? 'الأكثر طلبًا' : e.dataset.hotEn; });
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
